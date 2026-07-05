@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fable 5: a fronteira que passa a ter contador — Marco Neves AI</title>
+
+<meta name="doc-title" content="Fable 5: a fronteira que passa a ter contador">
+<meta name="doc-date" content="2026-07-04">
+<meta name="doc-type" content="analise">
+<meta name="doc-context" content="tecnologia">
+<meta name="doc-summary" content="O Fable 5 é o modelo mais capaz da Anthropic para uso geral, construído para trabalho autónomo de longa duração. O que faz, o que o separa dos outros, e quando usar.">
+<meta name="doc-readtime" content="11 min de leitura">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --color-bg:       #0a0a0f;
+    --color-surface:  #12121a;
+    --color-surface-2:#1a1a26;
+    --color-border:   rgba(255,255,255,0.08);
+    --color-text:     #e8e8f0;
+    --color-muted:    #8888a8;
+    --color-accent:   #6366f1;
+    --color-warm:     #f59e0b;
+    --color-cool:     #22d3ee;
+    --color-highlight:#a78bfa;
+    --ctx:            #a78bfa; /* Geral / Tecnologia */
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--color-bg);
+    color:var(--color-text);
+    font-family:'Inter',system-ui,sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ---------- TOPBAR / CONTACTS ---------- */
+  .author-contacts{
+    background:#0d0d18;
+    padding:10px 28px;
+    display:flex;
+    gap:24px;
+    align-items:center;
+    justify-content:center;
+    flex-wrap:wrap;
+    border-bottom:1px solid var(--color-border);
+    font-size:12px;
+  }
+  .author-contacts a{
+    color:var(--color-muted);
+    text-decoration:none;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    transition:color .2s ease;
+    letter-spacing:.3px;
+  }
+  .author-contacts a:hover{color:var(--ctx)}
+  .author-contacts svg{width:14px;height:14px;fill:currentColor}
+
+  /* ---------- HEADER ---------- */
+  .article-header{
+    max-width:820px;
+    margin:0 auto;
+    padding:64px 28px 40px;
+    animation:fadeIn 1s ease both;
+  }
+  .header-badges{display:flex;gap:12px;align-items:center;margin-bottom:28px;flex-wrap:wrap}
+  .badge-type{
+    background:var(--ctx);
+    color:#0a0a0f;
+    font-weight:700;
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:2px;
+    padding:5px 12px;
+    border-radius:4px;
+  }
+  .badge-ctx{
+    border:1px solid var(--ctx);
+    color:var(--ctx);
+    background:transparent;
+    font-weight:600;
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:2px;
+    padding:5px 12px;
+    border-radius:4px;
+  }
+  .article-title{
+    font-family:'Fraunces',serif;
+    font-size:clamp(2rem,5vw,3.6rem);
+    font-weight:800;
+    line-height:1.08;
+    max-width:800px;
+    letter-spacing:-.5px;
+    margin-bottom:24px;
+  }
+  .article-standfirst{
+    font-size:1.15rem;
+    color:var(--color-muted);
+    line-height:1.75;
+    max-width:680px;
+    font-weight:400;
+  }
+  .article-meta{
+    display:flex;
+    gap:10px;
+    align-items:center;
+    flex-wrap:wrap;
+    margin-top:28px;
+    font-size:13px;
+    color:var(--color-muted);
+    letter-spacing:.3px;
+  }
+  .article-meta .sep{opacity:.4}
+  .header-rule{
+    height:2px;
+    margin-top:36px;
+    background:linear-gradient(90deg,var(--ctx),transparent);
+    border-radius:2px;
+  }
+
+  /* ---------- BODY ---------- */
+  .article-body{
+    max-width:720px;
+    margin:0 auto;
+    padding:8px 28px 40px;
+  }
+  .article-body p{
+    font-size:1.06rem;
+    line-height:1.85;
+    margin-bottom:1.5rem;
+    color:#dcdce8;
+  }
+  .article-body p.lead::first-letter{
+    font-family:'Fraunces',serif;
+    font-weight:800;
+    font-size:4.2rem;
+    line-height:.82;
+    float:left;
+    padding:6px 14px 0 0;
+    color:var(--ctx);
+  }
+  .article-body h2{
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-weight:600;
+    font-size:clamp(1.5rem,3.2vw,2.1rem);
+    line-height:1.2;
+    margin:56px 0 24px;
+    color:#f2f2f8;
+    letter-spacing:-.3px;
+  }
+  .article-body strong{color:#fff;font-weight:600}
+
+  /* ---------- PULL QUOTE ---------- */
+  .pull{
+    border-left:3px solid var(--ctx);
+    padding:8px 0 8px 26px;
+    margin:40px 0;
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-size:1.5rem;
+    line-height:1.4;
+    color:#f4f4fa;
+    max-width:640px;
+  }
+
+  /* ---------- METRIC BLOCK ---------- */
+  .metric{
+    background:var(--color-surface);
+    border:1px solid var(--color-border);
+    border-left:3px solid var(--ctx);
+    border-radius:10px;
+    padding:26px 28px;
+    margin:36px 0;
+  }
+  .metric .num{
+    font-family:'Fraunces',serif;
+    font-weight:800;
+    font-size:2.4rem;
+    line-height:1;
+    color:var(--ctx);
+    margin-bottom:10px;
+    letter-spacing:-1px;
+  }
+  .metric .ctx{
+    font-size:1rem;
+    color:#dcdce8;
+    line-height:1.6;
+    margin-bottom:10px;
+  }
+  .metric .src{
+    font-size:12px;
+    color:var(--color-muted);
+    letter-spacing:.3px;
+    text-transform:uppercase;
+  }
+
+  /* ---------- TABLE ---------- */
+  .table-wrap{
+    margin:40px 0;
+    overflow-x:auto;
+    border:1px solid var(--color-border);
+    border-radius:12px;
+  }
+  table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:.92rem;
+    min-width:560px;
+  }
+  thead th{
+    background:var(--color-surface-2);
+    color:#f2f2f8;
+    font-weight:600;
+    text-align:left;
+    padding:16px 18px;
+    font-size:.82rem;
+    text-transform:uppercase;
+    letter-spacing:1px;
+    border-bottom:1px solid var(--color-border);
+  }
+  thead th:first-child{color:var(--ctx)}
+  tbody td{
+    padding:15px 18px;
+    border-bottom:1px solid var(--color-border);
+    color:#dcdce8;
+    vertical-align:top;
+  }
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:hover td{background:rgba(167,139,250,0.05)}
+  tbody td:first-child{color:#fff;font-weight:600}
+  .table-caption{
+    font-size:12px;
+    color:var(--color-muted);
+    padding:14px 18px;
+    background:var(--color-surface);
+    letter-spacing:.3px;
+    border-top:1px solid var(--color-border);
+  }
+
+  /* ---------- REVEAL ---------- */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- FOOTER ---------- */
+  .site-footer{
+    border-top:1px solid var(--color-border);
+    background:#0d0d18;
+    text-align:center;
+    padding:56px 28px 48px;
+    margin-top:40px;
+  }
+  .footer-logo{max-width:160px;opacity:.7;margin-bottom:20px}
+  .footer-brand{
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-size:1.3rem;
+    color:#f2f2f8;
+    margin-bottom:8px;
+  }
+  .footer-sub{font-size:13px;color:var(--color-muted);margin-bottom:6px;line-height:1.6}
+  .footer-pub{font-size:12px;color:var(--color-muted);margin-bottom:24px;opacity:.8}
+  .footer-links{
+    display:flex;
+    gap:22px;
+    justify-content:center;
+    flex-wrap:wrap;
+    margin-bottom:24px;
+  }
+  .footer-links a{
+    color:var(--color-muted);
+    text-decoration:none;
+    font-size:13px;
+    transition:color .2s ease;
+  }
+  .footer-links a:hover{color:var(--ctx)}
+  .footer-copy{font-size:12px;color:var(--color-muted);opacity:.6}
+
+  @keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+  @media(max-width:768px){
+    .article-header{padding:44px 22px 32px}
+    .article-body{padding:8px 22px 32px}
+    .pull{font-size:1.25rem}
+    .metric .num{font-size:2rem}
+  }
+</style>
+</head>
+<body>
+
+<!-- CONTACTS (sem logo no topo) -->
+<div class="author-contacts">
+  <a href="https://www.linkedin.com/in/mbrasneves/" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+    LinkedIn
+  </a>
+  <a href="mailto:mbrasneves@gmail.com">
+    <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+    mbrasneves@gmail.com
+  </a>
+  <a href="https://web.facebook.com/marco.bras.neves" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.25h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg>
+    Facebook
+  </a>
+</div>
+
+<!-- HEADER -->
+<header class="article-header">
+  <div class="header-badges">
+    <span class="badge-type">Análise</span>
+    <span class="badge-ctx">Tecnologia</span>
+  </div>
+  <h1 class="article-title">Fable 5: a fronteira que passa a ter contador</h1>
+  <p class="article-standfirst">A Anthropic tornou disponível o modelo mais capaz que alguma vez ofereceu ao público. Uma inteligência construída para trabalhar sozinha durante horas ou dias, em tarefas que os modelos anteriores não conseguiam sustentar. Esteve disponível, foi bloqueada pelo governo dos Estados Unidos, e regressou. A pergunta que interessa é o que faz que os outros não fazem, e quando faz sentido usá-la.</p>
+  <div class="article-meta">
+    <span>4 de julho de 2026</span>
+    <span class="sep">·</span>
+    <span>~11 min de leitura</span>
+    <span class="sep">·</span>
+    <span>Tecnologia e Estratégia de IA</span>
+  </div>
+  <div class="header-rule"></div>
+</header>
+
+<!-- BODY -->
+<article class="article-body">
+
+  <p class="lead">O que há de verdadeiramente distinto no Claude Fable 5 não é ser mais um modelo melhor que o anterior. É a categoria de trabalho que consegue sustentar. Durante anos, os modelos de linguagem foram excelentes a responder a pedidos isolados e frágeis assim que a tarefa se prolongava por muitos passos. Perdiam o fio, contradiziam-se, esqueciam o plano a meio. O Fable foi construído para o oposto. Recebe uma tarefa longa, ambígua e com muitas etapas, planeia-a, executa-a, verifica o próprio trabalho e continua durante horas ou dias sem supervisão constante. É essa persistência, e não um salto pontual de inteligência bruta, que define o que o modelo é.</p>
+
+  <p>O Fable 5 é, na descrição da própria Anthropic, o modelo mais capaz que a empresa alguma vez tornou genericamente disponível. Pertence a uma categoria interna nova, designada Mythos, colocada acima da linha Opus. O seu percurso até aqui foi invulgar. Foi anunciado a 9 de junho de 2026, retirado três dias depois por imposição do governo dos Estados Unidos, ao abrigo de controlos de exportação do Departamento de Comércio, e reposto a 1 de julho quando esses controlos foram levantados. Regressou disponível nos planos de subscrição até 7 de julho, altura em que, por causa da procura elevada e da capacidade limitada, passa a ser oferecido ao consumo. A Anthropic diz que a mudança não é permanente e conta repô-lo nos planos quando a infraestrutura o permitir.</p>
+
+  <h2 class="reveal">Uma classe diferente de trabalho</h2>
+
+  <p class="reveal">A janela de contexto é de um milhão de tokens, com produção até 128 mil por resposta. Mas os números que importam são os de comportamento em tarefas reais. Num arnês agêntico como o Claude Code, o Fable planeia por etapas, delega em subprocessos e corrige-se a si próprio ao longo de execuções que se estendem no tempo. Lidera avaliações exigentes de engenharia de software, como o FrontierCode da Cognition e o CursorBench, e o Finance Benchmark da Hebbia para raciocínio financeiro de nível sénior. O padrão repete-se com regularidade. Quanto mais longa e complexa a tarefa, maior a distância para os restantes modelos.</p>
+
+  <div class="metric reveal">
+    <div class="num">50 milhões de linhas</div>
+    <div class="ctx">Dimensão de uma base de código Ruby que o Fable migrou num dia, durante testes iniciais na Stripe. O mesmo trabalho, feito à mão, exigiria a uma equipa mais de dois meses. É o tipo de tarefa que muda de natureza: deixa de ser algo que se supervisiona passo a passo e passa a ser algo que se delega por inteiro.</div>
+    <div class="src">Fonte: Stripe, via Anthropic, junho 2026</div>
+  </div>
+
+  <p class="reveal">Há ainda uma eficiência que não é óbvia à primeira vista. Apesar de ser o modelo mais dispendioso da linha, o Fable tende a usar menos tokens para concluir o mesmo trabalho, porque erra menos, hesita menos e repete menos. A capacidade não está, portanto, apenas em fazer melhor, mas em fazer de uma vez o que outros fazem em várias tentativas.</p>
+
+  <h2 class="reveal">O que consegue fazer que os outros não</h2>
+
+  <p class="reveal">A comparação com os modelos vizinhos mostra onde está, e onde não está, a diferença. Em tarefas curtas e bem definidas, a distância entre o Fable e modelos como o Opus 4.8 ou o GPT-5.5 é pequena. Todos respondem bem, e nesses casos o Fable não acrescenta o suficiente para se justificar. A separação aparece quando a tarefa se estende. Manter coerência ao longo de dezenas de passos, detetar e corrigir os próprios erros a meio de uma execução longa, retomar um plano sem perder o rumo. É neste terreno de horizonte longo que o Fable abre vantagem, e é aqui que ela cresce à medida que a tarefa se torna mais prolongada e mais interdependente.</p>
+
+  <div class="table-wrap reveal">
+    <table>
+      <thead>
+        <tr>
+          <th>Modelo</th>
+          <th>Onde é mais forte</th>
+          <th>Papel típico</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Claude Fable 5</td>
+          <td>Execuções longas e autónomas, de muitos passos e alto risco</td>
+          <td>Reservado para o que outros não conseguem levar até ao fim sozinhos</td>
+        </tr>
+        <tr>
+          <td>Claude Opus 4.8</td>
+          <td>Raciocínio exigente em tarefas de dimensão normal</td>
+          <td>Escolha por defeito para o trabalho difícil do dia a dia</td>
+        </tr>
+        <tr>
+          <td>Claude Sonnet 5</td>
+          <td>Boa capacidade a baixo custo, próxima do Opus em muitos casos</td>
+          <td>Volume, automação e tarefas correntes</td>
+        </tr>
+        <tr>
+          <td>GPT-5.5 (OpenAI)</td>
+          <td>Codificação agêntica e uso de computador</td>
+          <td>Fronteira concorrente para trabalho de agente</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="table-caption">Posicionamento relativo. Todos os modelos Claude referidos partilham a janela de contexto de 1M tokens. Fontes: Anthropic e OpenAI, julho 2026.</div>
+  </div>
+
+  <p class="reveal">O GPT-5.5, lançado em abril, é o concorrente mais direto neste terreno de horizonte longo, com resultados fortes em codificação agêntica e uso de computador. A escolha entre os dois deixou de ser uma questão de qual é mais inteligente e passou a ser uma questão de qual leva uma tarefa concreta ao fim com menos supervisão. Quanto ao Opus 4.8 e ao Sonnet 5, não são versões piores do Fable, são instrumentos para trabalho de natureza diferente, e na maioria dos casos são a escolha certa.</p>
+
+  <p class="reveal">Há também uma diferença que é de conceção, não de desempenho. O Fable inclui classificadores que podem recusar ou desviar pedidos em domínios sensíveis, sobretudo cibersegurança, biologia e química. Quando um pedido é sinalizado, a resposta vem do Opus 4.8, não do Fable. Existe um gémeo, o Mythos 5, com a mesma base mas sem estas salvaguardas, reservado a parceiros verificados através do programa Glasswing. O modelo que o público usa é, por desenho, uma versão contida da capacidade real.</p>
+
+  <h2 class="reveal">Quando usar, e quando não</h2>
+
+  <p class="reveal">Reconhecer as situações certas é o que separa um uso eficaz de um desperdício. O Fable faz sentido quando a tarefa é longa e autónoma, com um agente a correr durante horas sem intervenção. Quando envolve muitos passos interdependentes, em que um erro precoce contamina tudo o que vem a seguir. Migrações e refactorizações em bases de código extensas. Análises sobre grandes volumes de documentos que exigem raciocínio sustentado. Problemas de alto risco, em que um resultado errado é caro de detetar e corrigir mais tarde. O denominador comum é claro. Usar o Fable quando um único bom resultado, obtido de uma vez, compensa por evitar horas de verificação e correção humana.</p>
+
+  <div class="pull reveal">Usar o Fable quando um único bom resultado, obtido de uma vez, compensa por evitar horas de verificação e correção humana.</div>
+
+  <p class="reveal">Fora desse perímetro, não compensa. Para codificação corrente e trabalho exigente do dia a dia, o Opus 4.8 faz o mesmo com qualidade próxima. Para volume, automação e tarefas repetitivas, o Sonnet 5 resolve a maior parte dos casos com folga. Para interação em tempo real, em que o utilizador espera pela resposta, um modelo pensado para correr durante dias é o instrumento errado, lento e caro sem retorno proporcional. E para pedidos em cibersegurança, biologia ou química, o Fable reencaminha para o Opus de qualquer forma, pelo que selecioná-lo nesses domínios não traz vantagem.</p>
+
+  <h2 class="reveal">O acesso à fronteira não é igual para todos</h2>
+
+  <p class="reveal">Há uma tensão que o modelo torna visível, e que vale a pena nomear sem exagerar. A melhor capacidade disponível não está ao alcance de todos nas mesmas condições. Em parte por desenho, através do reencaminhamento que retira ao utilizador certas áreas de uso. Em parte por preço, porque o custo mais elevado do Fable, o dobro do Opus, faz dele um recurso que algumas organizações reservam sem hesitar e outras simplesmente não podem contemplar. Selecionar o Fable não garante sequer que se obtém o Fable, e acima do que o mercado geral pode comprar existe ainda o Mythos, reservado a poucos.</p>
+
+  <p class="reveal">A melhor capacidade deixou de coincidir com a capacidade acessível a qualquer um. Essa distância, entre quem pode chegar à fronteira e quem fica no nível imediatamente abaixo, é um novo eixo de separação, e tende a acompanhar cada geração de modelos mais poderosos e mais caros de operar. Não é um problema de hoje que se resolva com entusiasmo tecnológico. É uma característica estrutural da forma como a capacidade de ponta está a ser distribuída.</p>
+
+  <h2 class="reveal">Uma trajetória em aberto</h2>
+
+  <p class="reveal">A pergunta interessante deixou de ser se os modelos vão continuar a melhorar. Vão. É se a melhor capacidade, à medida que se torna mais poderosa e mais exigente em recursos, tenderá a espalhar-se ou a concentrar-se. O Fable mostra as duas forças ao mesmo tempo. Uma capacidade que alarga o que é possível delegar por inteiro a uma máquina, e um conjunto de limites, de preço e de governação, que decidem quem lá chega.</p>
+
+  <p class="reveal">Saber usá-lo bem, hoje, é sobretudo saber quando vale a pena e quando não. E reconhecer que a fronteira, precisamente por ser fronteira, nunca está disponível de forma neutra.</p>
+
+</article>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <img src="https://mbrasneves.github.io/assets/logo.png"
+       alt="Marco Neves AI"
+       class="footer-logo"
+       onerror="this.style.display='none'">
+  <p class="footer-brand">Decifra a IA: Lidera o Amanhã</p>
+  <p class="footer-sub">Marco Neves AI — Consultoria e Formação em Inteligência Artificial · Leiria, Portugal</p>
+  <p class="footer-pub">Publicado em: 4 de julho de 2026 · Área: Tecnologia</p>
+  <div class="footer-links">
+    <a href="https://www.linkedin.com/in/mbrasneves/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="mailto:mbrasneves@gmail.com">mbrasneves@gmail.com</a>
+    <a href="https://web.facebook.com/marco.bras.neves" target="_blank" rel="noopener">Facebook</a>
+    <a href="https://mbrasneves.github.io/AnalisesIA/">Todas as análises</a>
+    <a href="https://mbrasneves.github.io/Novidades-IA/">Newsletter</a>
+  </div>
+  <p class="footer-copy">© 2026 Marco Neves AI</p>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:0.12, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
