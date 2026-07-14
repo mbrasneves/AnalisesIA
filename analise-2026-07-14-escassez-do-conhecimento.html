@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="doc-title" content="Quando a escassez de conhecimento deixa de ser o produto">
+<meta name="doc-date" content="2026-07-14">
+<meta name="doc-type" content="analise">
+<meta name="doc-context" content="mercado-trabalho">
+<meta name="doc-summary" content="A IA generativa deixa especialistas de ofícios converter conhecimento em software e erode os serviços cujo preço assentava na dificuldade de acesso.">
+<meta name="doc-readtime" content="14 min de leitura">
+
+<title>Quando a escassez de conhecimento deixa de ser o produto · Marco Neves AI</title>
+
+<meta property="og:title" content="Quando a escassez de conhecimento deixa de ser o produto">
+<meta property="og:description" content="Um eletricista com uma aplicação de 12 dólares e um canalizador que cancelou 40 mil de consultoria. O que ambos revelam sobre os serviços construídos sobre a escassez.">
+<meta property="og:type" content="article">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --color-bg:#0a0a0f;
+    --color-surface:#12121a;
+    --color-surface-2:#1a1a26;
+    --color-border:rgba(255,255,255,0.08);
+    --color-text:#e8e8f0;
+    --color-muted:#8888a8;
+    --color-accent:#6366f1;
+    --color-warm:#f59e0b;
+    --color-cool:#22d3ee;
+    --color-highlight:#a78bfa;
+    --ctx:#22d3ee;            /* Mercado de Trabalho */
+    --ctx-soft:rgba(34,211,238,0.12);
+    --maxw:720px;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--color-bg);
+    color:var(--color-text);
+    font-family:'Inter',system-ui,sans-serif;
+    line-height:1.85;
+    font-size:17px;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    overflow-x:hidden;
+  }
+
+  /* ---------- barra de contactos ---------- */
+  .author-contacts{
+    display:flex;flex-wrap:wrap;gap:22px;align-items:center;
+    background:#0d0d18;
+    padding:11px 28px;
+    border-bottom:1px solid var(--color-border);
+    font-size:12.5px;
+  }
+  .author-contacts a{
+    display:inline-flex;align-items:center;gap:7px;
+    color:var(--color-muted);text-decoration:none;
+    letter-spacing:.2px;transition:color .2s ease;
+  }
+  .author-contacts a:hover{color:var(--ctx)}
+  .author-contacts svg{width:15px;height:15px;flex:0 0 auto}
+
+  /* ---------- layout ---------- */
+  .wrap{
+    max-width:1080px;margin:0 auto;padding:0 28px;
+    display:grid;grid-template-columns:1fr;gap:0;
+  }
+  .shell{
+    display:grid;
+    grid-template-columns:minmax(0,var(--maxw)) 1fr;
+    gap:56px;
+    max-width:1080px;margin:0 auto;padding:0 28px;
+  }
+  main{max-width:var(--maxw);width:100%}
+
+  /* ---------- cabeçalho editorial ---------- */
+  .article-header{padding:60px 0 34px}
+  .header-badges{display:flex;gap:10px;align-items:center;margin-bottom:26px}
+  .badge-type{
+    background:var(--ctx);color:#04121a;font-weight:700;
+    font-size:11px;text-transform:uppercase;letter-spacing:2px;
+    padding:5px 11px;border-radius:4px;
+  }
+  .badge-ctx{
+    border:1px solid var(--ctx);color:var(--ctx);
+    background:transparent;font-weight:600;
+    font-size:11px;text-transform:uppercase;letter-spacing:2px;
+    padding:4px 11px;border-radius:4px;
+  }
+  .article-title{
+    font-family:'Fraunces',serif;
+    font-size:clamp(2rem,5vw,3.6rem);
+    font-weight:800;line-height:1.06;letter-spacing:-.5px;
+    max-width:840px;margin-bottom:26px;
+  }
+  .article-standfirst{
+    font-size:1.14rem;color:var(--color-muted);
+    line-height:1.7;max-width:680px;font-weight:300;
+  }
+  .article-standfirst b{color:var(--color-text);font-weight:500}
+  .article-meta{
+    display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+    margin-top:30px;font-size:13px;color:var(--color-muted);
+    letter-spacing:.3px;
+  }
+  .article-meta .sep{opacity:.5}
+  .header-rule{
+    height:2px;margin-top:30px;border-radius:2px;
+    background:linear-gradient(90deg,var(--ctx),transparent);
+  }
+
+  /* ---------- corpo ---------- */
+  article p{margin-bottom:1.5rem;max-width:var(--maxw)}
+  article h2{
+    font-family:'Fraunces',serif;font-style:italic;font-weight:600;
+    font-size:clamp(1.5rem,3vw,2rem);line-height:1.2;
+    margin:3.4rem 0 1.4rem;letter-spacing:-.3px;color:#f2f2fa;
+    scroll-margin-top:24px;
+  }
+  article h2 .num{
+    font-style:normal;font-family:'Inter',sans-serif;font-weight:600;
+    font-size:.9rem;color:var(--ctx);letter-spacing:1px;
+    display:block;margin-bottom:.5rem;opacity:.9;
+  }
+
+  .lead::first-letter{
+    font-family:'Fraunces',serif;font-weight:800;
+    float:left;font-size:4.4rem;line-height:.82;
+    padding:6px 12px 0 0;color:var(--ctx);
+  }
+
+  .pullquote{
+    border-left:3px solid var(--ctx);
+    padding:6px 0 6px 26px;margin:2.6rem 0;
+    font-family:'Fraunces',serif;font-size:1.5rem;
+    line-height:1.4;font-weight:400;color:#f4f4fc;
+    max-width:var(--maxw);
+  }
+
+  .metric{
+    background:var(--color-surface);
+    border:1px solid var(--color-border);
+    border-left:3px solid var(--ctx);
+    border-radius:10px;
+    padding:24px 26px;margin:2.4rem 0;
+    display:flex;flex-direction:column;gap:6px;
+    transition:transform .25s ease,border-color .25s ease;
+  }
+  .metric:hover{transform:translateY(-2px);border-left-color:var(--color-highlight)}
+  .metric .fig{
+    font-family:'Fraunces',serif;font-weight:800;
+    font-size:2.7rem;line-height:1;color:var(--ctx);letter-spacing:-1px;
+  }
+  .metric .ctxt{font-size:1rem;color:var(--color-text);line-height:1.5;max-width:560px}
+  .metric .src{font-size:12px;color:var(--color-muted);letter-spacing:.3px;margin-top:4px}
+
+  article strong{color:#f4f4fc;font-weight:600}
+  article em{color:#dcdcec}
+
+  .note{
+    background:var(--color-surface-2);
+    border:1px solid var(--color-border);
+    border-radius:10px;padding:20px 24px;margin:2.4rem 0;
+    font-size:15px;color:var(--color-muted);line-height:1.7;
+  }
+  .note b{color:var(--color-text);font-weight:600}
+
+  .closing{
+    margin:3.6rem 0 1rem;font-family:'Fraunces',serif;
+    font-size:1.35rem;line-height:1.5;color:#f2f2fa;font-weight:400;
+  }
+
+  /* ---------- índice lateral ---------- */
+  aside.toc{
+    position:sticky;top:40px;align-self:start;
+    padding-top:64px;font-size:13px;
+  }
+  aside.toc .toc-label{
+    text-transform:uppercase;letter-spacing:2px;font-size:10.5px;
+    color:var(--color-muted);margin-bottom:16px;font-weight:600;
+  }
+  aside.toc ol{list-style:none;counter-reset:t}
+  aside.toc li{counter-increment:t;margin-bottom:12px;line-height:1.4}
+  aside.toc a{
+    color:var(--color-muted);text-decoration:none;
+    display:flex;gap:10px;transition:color .2s ease;
+  }
+  aside.toc a::before{content:counter(t,decimal-leading-zero);color:var(--ctx);opacity:.7;font-variant-numeric:tabular-nums}
+  aside.toc a:hover,aside.toc a.active{color:var(--color-text)}
+  aside.toc a.active::before{opacity:1}
+
+  /* ---------- fontes citadas ---------- */
+  .sources-block{margin:3.6rem 0 1rem;padding-top:2rem;border-top:1px solid var(--color-border)}
+  .sources-block h3{
+    font-family:'Inter',sans-serif;font-size:12px;text-transform:uppercase;
+    letter-spacing:2px;color:var(--color-muted);margin-bottom:18px;font-weight:600;
+  }
+  .sources-block ol{padding-left:20px;font-size:14px;color:var(--color-muted);line-height:1.7}
+  .sources-block li{margin-bottom:9px}
+  .sources-block a{color:var(--ctx);text-decoration:none;word-break:break-word}
+  .sources-block a:hover{text-decoration:underline}
+
+  /* ---------- rodapé ---------- */
+  .site-footer{
+    margin-top:80px;border-top:1px solid var(--color-border);
+    background:#0c0c14;padding:56px 28px 64px;text-align:center;
+  }
+  .footer-logo{max-width:150px;opacity:.7;margin-bottom:20px}
+  .footer-brand{font-family:'Fraunces',serif;font-size:1.35rem;font-weight:600;color:var(--color-text);margin-bottom:8px}
+  .footer-sub{font-size:13.5px;color:var(--color-muted);margin-bottom:6px}
+  .footer-pub{font-size:12.5px;color:var(--color-muted);opacity:.8;margin-bottom:22px}
+  .footer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;margin-bottom:22px}
+  .footer-links a{color:var(--color-muted);text-decoration:none;font-size:13px;transition:color .2s ease}
+  .footer-links a:hover{color:var(--ctx)}
+  .footer-copy{font-size:12px;color:var(--color-muted);opacity:.6}
+
+  /* ---------- animações sóbrias ---------- */
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  .article-header{animation:fadeIn 1s ease both}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+    .article-header{animation:none}
+    html{scroll-behavior:auto}
+  }
+
+  /* ---------- responsivo ---------- */
+  @media (max-width:920px){
+    .shell{grid-template-columns:1fr;gap:0}
+    aside.toc{display:none}
+  }
+  @media (max-width:560px){
+    body{font-size:16px}
+    .author-contacts{padding:11px 18px;gap:16px}
+    .shell{padding:0 18px}
+    .article-header{padding:40px 0 26px}
+    .metric .fig{font-size:2.2rem}
+    .pullquote{font-size:1.25rem}
+  }
+</style>
+</head>
+<body>
+
+<!-- BARRA DE CONTACTOS (sem logo no topo) -->
+<div class="author-contacts">
+  <a href="https://www.linkedin.com/in/mbrasneves/" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.55 4.78 5.87V21h-4v-5.2c0-1.24-.02-2.84-1.9-2.84-1.9 0-2.2 1.36-2.2 2.75V21H9z"/></svg>LinkedIn
+  </a>
+  <a href="mailto:mbrasneves@gmail.com">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>mbrasneves@gmail.com
+  </a>
+  <a href="https://web.facebook.com/marco.bras.neves" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 10-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0022 12z"/></svg>Facebook
+  </a>
+</div>
+
+<div class="shell">
+  <main>
+
+    <!-- CABEÇALHO -->
+    <header class="article-header">
+      <div class="header-badges">
+        <span class="badge-type">Análise</span>
+        <span class="badge-ctx">Mercado de Trabalho</span>
+      </div>
+      <h1 class="article-title">Quando a escassez de conhecimento deixa de ser o produto</h1>
+      <p class="article-standfirst">
+        Um eletricista transformou um cálculo do código elétrico numa aplicação de <b>12 dólares</b>. Um canalizador cancelou um contrato de consultoria de <b>40 mil</b>. As duas histórias dizem pouco sobre canos e cabos, e muito sobre os serviços cujo preço assentava, sem nunca o admitir, na dificuldade de lá chegar.
+      </p>
+      <div class="article-meta">
+        <span>14 de julho de 2026</span>
+        <span class="sep">·</span>
+        <span>~14 min de leitura</span>
+        <span class="sep">·</span>
+        <span>Mercado de trabalho e economia dos serviços</span>
+      </div>
+      <div class="header-rule"></div>
+    </header>
+
+    <!-- CORPO -->
+    <article>
+
+      <p class="lead reveal">
+        Durante os últimos anos, a conversa sobre o efeito da IA generativa no trabalho concentrou-se nas profissões que associamos à produção e à manipulação de conhecimento: programação, design, comunicação, consultoria, direito, contabilidade, educação, investigação. A escolha é compreensível, porque foi nesses territórios (o texto, a imagem, o código) que os modelos demonstraram primeiro a sua capacidade, tornando imediatamente visível a possibilidade de automatizar ou acelerar tarefas que até há pouco pareciam depender de competências cognitivas raras. O que essa concentração deixou de fora, contudo, foi a parte mais desconfortável da história. A pergunta interessante não é se a IA vai substituir programadores. É o que acontece a qualquer negócio, de qualquer setor, cujo preço se apoiava em ser o único capaz de aceder, interpretar ou operacionalizar determinado conhecimento.
+      </p>
+
+      <p class="reveal">
+        Duas histórias recentes obrigam a alargar a análise. Não porque provem que a IA vai substituir eletricistas ou canalizadores, mas porque mostram que também nessas profissões existem camadas de diagnóstico, cálculo, orçamentação e organização que passam a poder ser convertidas em software por quem, até há pouco, não teria capacidade técnica nem financeira para o fazer.
+      </p>
+
+      <!-- 1 -->
+      <h2 id="s1" class="reveal"><span class="num">01 · O caso</span>Duas histórias que não são sobre canos nem cabos</h2>
+
+      <p class="reveal">
+        A primeira é a de Jason Walls, mestre eletricista do Kentucky com cerca de quinze anos de profissão e sem formação em programação. No terreno, encontrava repetidamente proprietários de veículos elétricos a quem tinha sido dito que precisavam de substituir o quadro elétrico para instalar um carregador, uma intervenção que podia representar vários milhares de dólares. Walls sabia, pela experiência, que na maioria dos casos essa substituição era desnecessária. A resposta dependia de um cálculo de carga previsto no <em>National Electrical Code</em>, concretamente no método opcional da secção 220.82, que aplica um fator de procura de 40% à carga acima dos primeiros dez mil VA, partindo do princípio de que uma casa nunca tem tudo ligado ao mesmo tempo.
+      </p>
+
+      <p class="reveal">
+        O conhecimento existia e não era secreto. Estava apenas encerrado numa combinação de regulamentação técnica, experiência e capacidade de fazer as contas corretamente, pouco acessível a um proprietário sem contratar um profissional ou aceitar a proposta de uma empresa instaladora. Walls usou uma ferramenta de programação assistida por IA para transformar esse conhecimento numa aplicação, explicando o processo ao modelo como o explicaria a um aprendiz: as variáveis, os cálculos, as regras a respeitar, o resultado a produzir. Ao fim de vários meses nasceu o ChargeRight, que faz uma pré-avaliação da capacidade do quadro, automatiza o cálculo, produz relatórios em PDF e apresenta um veredito. Custa 12,99 dólares e deixa explícito que não substitui um projeto elétrico, uma licença ou a intervenção de um eletricista qualificado.
+      </p>
+
+      <div class="metric reveal">
+        <span class="fig">≈70%</span>
+        <span class="ctxt">dos lares com quadro de 200 A já têm capacidade para um carregador de nível 2 sem substituir o quadro, contra os 3&nbsp;000 a 5&nbsp;000 dólares habitualmente orçamentados. A avaliação online custa 12,99 dólares, face a uma visita técnica de 150 a 300.</span>
+        <span class="src">ChargeRight (método NEC 220.82), 2026</span>
+      </div>
+
+      <p class="reveal">
+        Convém descrever o que aconteceu com precisão, porque é aí que reside o valor do caso. Walls não se tornou engenheiro de software, e a existência de uma aplicação não faz dele uma empresa tecnológica comparável a uma casa de desenvolvimento. O que conseguiu foi diferente, e nem por isso menos relevante: criou um produto digital funcional que, há poucos anos, lhe exigiria contratar programadores, encontrar financiamento e convencer alguém de que o problema justificava o investimento. A IA reduziu a distância entre o conhecimento que ele já tinha e a possibilidade de o converter em produto.
+      </p>
+
+      <p class="reveal">
+        A segunda história passa-se numa empresa de canalização e filtragem de água. Segundo o relato dos próprios, foi configurado um agente de IA para o contexto do negócio, acessível por aplicação de mensagens mesmo com o proprietário no terreno. No dia seguinte, o empresário terá cancelado um contrato de consultoria de 40 mil dólares, por considerar que o sistema produzira numa tarde mais trabalho útil do que o previsto no contrato. Nas 36 horas seguintes, terá construído uma aplicação de orçamentação imediata para as equipas. Poucas semanas antes, dizia ter recebido propostas entre 3 mil e 10 mil dólares para desenvolver exatamente essa ferramenta.
+      </p>
+
+      <div class="note reveal">
+        <b>Uma cautela que não deve ser diluída.</b> Os dois casos são relatos publicados pelos próprios interessados nas redes sociais, não estudos independentes que tenham comparado qualidade, segurança e sustentabilidade das soluções. Cancelar um contrato não prova que o trabalho previsto foi substituído com igual valor, e construir uma aplicação em 36 horas não garante arquitetura robusta, proteção de dados ou manutenção assegurada durante anos. O que se segue trata estes episódios como ilustrações de uma mudança, e apoia o argumento em dados de terceiros, não na palavra dos protagonistas.
+      </div>
+
+      <!-- 2 -->
+      <h2 id="s2" class="reveal"><span class="num">02 · A escala</span>Do anedótico à tendência</h2>
+
+      <p class="reveal">
+        Uma anedota não faz uma transformação. O que a distingue de um curioso caso isolado é a escala do movimento em que se insere. E essa escala é mensurável. A construção de software por quem está fora dos departamentos de tecnologia deixou de ser marginal: a Gartner estima que, em 2026, cerca de 70% das novas aplicações passem a ser feitas com plataformas de baixo código ou sem código, contra menos de 25% em 2020, e que aproximadamente 41% dos trabalhadores fora das TIC (os chamados <em>business technologists</em>) já criem ou personalizem soluções de dados e aplicações.
+      </p>
+
+      <p class="reveal">
+        As ferramentas de programação assistida por agentes, que é o que Walls e o canalizador usaram, representam um degrau acima disso. Já não se trata de arrastar componentes num editor visual, mas de descrever um processo em linguagem natural e obter código. O fenómeno recebeu nome em fevereiro de 2025, quando Andrej Karpathy cunhou a expressão <em>vibe coding</em>, eleita palavra do ano pelo dicionário Collins. A adoção foi rápida ao ponto de deixar rasto na infraestrutura: no início de 2026, uma única ferramenta, o Claude Code, respondia por mais de 4% de todos os <em>commits</em> no GitHub, e estimativas do final de 2025 apontavam que cerca de 22% de todo o código integrado já era gerado por IA.
+      </p>
+
+      <div class="metric reveal">
+        <span class="fig">22%</span>
+        <span class="ctxt">de todo o código integrado em projetos já era gerado por IA no final de 2025, e uma só ferramenta assinava mais de 4% dos <em>commits</em> no GitHub no início de 2026.</span>
+        <span class="src">IBM, 2026; Cloud Security Alliance / Georgia Tech, 2026</span>
+      </div>
+
+      <p class="reveal">
+        A linguagem natural começa a funcionar como interface entre o conhecimento do domínio e a execução computacional. Não significa que baste escrever instruções vagas para obter um produto fiável, e mais à frente veremos porque não. Significa que uma pessoa capaz de descrever um processo em detalhe, avaliar os resultados e corrigir o sistema de forma sucessiva passa a conseguir realizar trabalho que antes estava fora do seu alcance. O que separava o especialista do produto (análise funcional, consultoria, gestão de projeto, desenvolvimento, testes, implementação) não desaparece, mas fica mais barato de atravessar quando a aplicação é delimitada, interna ou destinada a um nicho.
+      </p>
+
+      <!-- 3 -->
+      <h2 id="s3" class="reveal"><span class="num">03 · O que muda</span>Democratiza-se a conversão, não a tecnologia</h2>
+
+      <p class="reveal">
+        Repete-se com frequência que a IA democratiza o desenvolvimento de software. A frase é parcialmente verdadeira e explica pouco. O que está a ser democratizado não é o acesso à tecnologia, é a possibilidade de converter conhecimento específico num artefacto operacional. Antes, um eletricista podia conhecer um problema em profundidade e não ter recursos para o transformar em aplicação. Um canalizador podia compreender o seu processo de orçamentação melhor do que qualquer programador e continuar dependente de alguém que traduzisse esse processo em requisitos e depois em código.
+      </p>
+
+      <p class="pullquote reveal">
+        Entre o especialista e o produto existiam várias camadas de intermediação. A IA não as apaga; comprime o custo de as atravessar.
+      </p>
+
+      <p class="reveal">
+        É importante não confundir compressão com desaparecimento. Nenhuma destas histórias mostra que o trabalho físico do eletricista ou do canalizador tenha deixado de ser necessário. Instalar um carregador continua a exigir conhecimento, ferramentas, presença no local, cumprimento de normas, responsabilidade profissional e, muitas vezes, licenciamento. Uma aplicação de orçamentação não repara canalizações nem resolve o imprevisto de uma obra. O impacto dá-se noutra camada. Estas profissões não se resumem à execução física: em torno dela existe uma estrutura considerável de diagnóstico, interpretação de normas, estimativa de materiais, elaboração de orçamentos, documentação, comunicação com o cliente e planeamento de equipas. É essa camada cognitiva e administrativa que começa a poder ser descrita, estruturada, codificada e distribuída. E como praticamente todas as profissões contêm uma camada assim, o efeito da IA deixa de estar contido nos empregos do conhecimento.
+      </p>
+
+      <!-- 4 -->
+      <h2 id="s4" class="reveal"><span class="num">04 · A economia</span>A escassez que se vendia sem se nomear</h2>
+
+      <p class="reveal">
+        O caso do ChargeRight é revelador precisamente porque o cálculo que ele torna acessível já existia e não constituía segredo. O próprio Walls diz que a matemática não era confidencial, era apenas pouco acessível à generalidade dos proprietários. A aplicação não inventou uma norma nem substituiu o discernimento necessário para escolher o método, identificar as variáveis e compreender os limites do resultado. Retirou parte desse conhecimento do contexto exclusivo da prestação presencial e converteu-o numa experiência digital de baixo custo. É neste movimento que reside a tensão mais interessante da IA generativa.
+      </p>
+
+      <p class="reveal">
+        Durante muito tempo, vários serviços organizaram-se em torno da dificuldade de aceder a determinado conhecimento. O cliente não pagava só pelo resultado; pagava pela escassez das competências necessárias para lá chegar. Quando parte desse processo é incorporada numa aplicação, a escassez diminui. O conhecimento continua a ser preciso para criar, validar e atualizar o sistema, mas deixa de ter de ser reaplicado manualmente em cada interação. Passa a poder ser codificado uma vez e distribuído milhares de vezes. Isto altera a economia do serviço: uma avaliação que exigia deslocação começa por poder ser feita à distância, um orçamento que dependia de trabalho administrativo produz-se no terreno, e um conjunto de decisões concentrado numa pessoa fica parcialmente disponível a toda a equipa. A transformação não elimina o profissional, mas reduz o trabalho cobrado em cada etapa, desloca o ponto em que ele intervém e muda aquilo pelo qual o cliente aceita pagar.
+      </p>
+
+      <!-- 5 -->
+      <h2 id="s5" class="reveal"><span class="num">05 · Quem fica exposto</span>O lado errado da compressão</h2>
+
+      <p class="reveal">
+        As duas histórias também se leem do ponto de vista de quem vende software, consultoria e serviços tecnológicos. Durante anos, uma pequena empresa que precisasse de uma aplicação à medida tinha três alternativas: comprar uma solução genérica, adaptar os seus processos ao software existente, ou contratar quem desenvolvesse algo específico. Qualquer delas custava caro, e não apenas pela escrita do código: o levantamento de requisitos, a comunicação entre as partes, a gestão do projeto, a implementação e a manutenção pesavam tanto quanto a programação em si. Quando o dono do negócio passa a participar diretamente na construção, explicando os seus processos e testando os resultados de imediato, parte desse custo de tradução comprime-se.
+      </p>
+
+      <p class="reveal">
+        Isto não significa o fim das empresas de software ou das consultoras. Significa que a oferta assente em aplicações pouco complexas, relatórios padronizados, configurações previsíveis e longos processos de intermediação vai enfrentar mais pressão. Quanto mais genérico o serviço e menos valor acrescentar para além da execução técnica, maior a pressão. E o risco não recai só sobre o programador: recai sobre qualquer estrutura que cobre preços altos por atividades que o cliente começa a conseguir observar, reproduzir ou realizar por si com o apoio da IA. Do lado do consumidor, o efeito é simétrico. Quem consegue aceder a uma pré-avaliação técnica antes de falar com um instalador passa a ter argumentos para questionar uma proposta, e o mercado do ChargeRight existe, no fundo, porque expõe um problema de incentivos: quem coordena instalações ganha mais com uma substituição de quadro do que com um simples circuito adicional.
+      </p>
+
+      <!-- 6 -->
+      <h2 id="s6" class="reveal"><span class="num">06 · O contrapeso</span>O fosso entre a demonstração e o que aguenta anos</h2>
+
+      <p class="reveal">
+        Seria tentador concluir que o conhecimento do domínio passa a valer mais do que o conhecimento técnico. Também essa conclusão precisa de cautela, e é aqui que a democratização revela o seu reverso. O conhecimento do domínio torna-se de facto mais valioso, porque permite identificar problemas reais, explicar processos, reconhecer resultados errados e perceber os contextos em que a aplicação serve ou não serve. Mas construir sistemas fiáveis continua a exigir competências técnicas, e existe uma diferença profunda entre uma aplicação que funciona numa demonstração e um sistema seguro, auditável, sustentável. A IA consegue esconder essa diferença durante algum tempo. Uma interface convincente pode conter cálculos errados; uma automatização aparentemente eficiente pode expor dados de clientes; uma aplicação feita à pressa pode tornar-se impossível de manter quando o modelo, a infraestrutura ou as regras do negócio mudam.
+      </p>
+
+      <p class="reveal">
+        Os dados desmentem quem trata isto como detalhe. O relatório de segurança da Veracode, de 2025, testou mais de cem modelos e concluiu que perto de 45% das amostras de código gerado por IA introduzem vulnerabilidades do OWASP Top 10, com cerca de 2,74 vezes mais falhas do que código escrito por humanos. A Carnegie Mellon foi mais longe no que interessa a esta discussão: 61% do código gerado por IA funciona corretamente, mas apenas 10,5% passa numa revisão de segurança. Funcionar e ser seguro são coisas diferentes, e a distância entre elas é exatamente o espaço onde vive o risco.
+      </p>
+
+      <div class="metric reveal">
+        <span class="fig">10,5%</span>
+        <span class="ctxt">do código gerado por IA passa numa revisão de segurança, apesar de <strong>61%</strong> funcionar corretamente. Funcionar não é o mesmo que ser seguro, e é nessa distância que mora o problema.</span>
+        <span class="src">Carnegie Mellon University, 2025 · Veracode GenAI Code Security Report, 2025</span>
+      </div>
+
+      <p class="reveal">
+        O ponto ganha peso quando se olha para produção e não para experiências de laboratório. A empresa Escape.tech analisou mais de 1&nbsp;400 aplicações construídas por <em>vibe coding</em> já em uso real e encontrou problemas de segurança em cerca de 65% delas, com 58% a conter pelo menos uma falha crítica. Não é um argumento contra a democratização, é um aviso sobre o que ela não resolve. A capacidade de construir não elimina a engenharia; pode, pelo contrário, tornar mais importante saber reconhecer quando a engenharia profissional é indispensável. O que parece estar a acontecer é uma redistribuição de papéis: o especialista do domínio ganha capacidade para protótipos e ferramentas locais, e o profissional de tecnologia é empurrado para os problemas de maior complexidade, a arquitetura, a segurança, a integração, a governação e a manutenção. Há aqui uma ironia que vale a pena registar. A mesma vaga que parece dispersar o valor do software pode acabar por reconcentrá-lo, precisamente nas competências que a demonstração escondia.
+      </p>
+
+      <!-- 7 -->
+      <h2 id="s7" class="reveal"><span class="num">07 · A partir daqui</span>O que isto significa visto de Leiria</h2>
+
+      <p class="reveal">
+        As histórias vêm dos Estados Unidos, mas a leitura muda quando se olha para uma economia de baixa maturidade digital como a portuguesa, e o sinal é ambivalente. Segundo o relatório da Comissão Europeia sobre a Década Digital, referente a 2026, apenas 63,9% das PME portuguesas apresentam pelo menos um nível básico de intensidade digital, abaixo da média europeia de 71,4% e longe da meta de 90% para 2030. Mais revelador ainda: por essa altura, à volta de 8% das empresas portuguesas usavam ferramentas de IA, quando a ambição nacional aponta para 75% até ao final da década. Num tecido empresarial assim, a possibilidade de um dono de negócio construir a ferramenta de que precisa, sem financiar um projeto que nunca chegaria a arrancar, não é um detalhe curioso. É um atalho para uma digitalização que a via tradicional, dependente de orçamentos e de escassos especialistas de TIC (5,4% do emprego em Portugal), tem falhado em levar às pequenas empresas e ao interior do país.
+      </p>
+
+      <div class="metric reveal">
+        <span class="fig">8%</span>
+        <span class="ctxt">das empresas portuguesas usavam ferramentas de IA à data do relatório, contra uma meta de <strong>75%</strong> para 2030. Só <strong>63,9%</strong> das PME têm intensidade digital básica, abaixo dos 71,4% da média da UE.</span>
+        <span class="src">Comissão Europeia, State of the Digital Decade / DESI 2026</span>
+      </div>
+
+      <p class="reveal">
+        O reverso aplica-se com igual força a quem, em Portugal, vive de vender essa intermediação. Boa parte do mercado local de software e consultoria para PME assenta em projetos delimitados, configurações e relatórios padronizados, exatamente o tipo de trabalho que fica mais exposto. Para consultores, formadores e casas de desenvolvimento, a questão prática deixa de ser se a IA os substitui e passa a ser onde reside o valor que o cliente ainda não consegue reproduzir sozinho. Esse valor migra para o que a demonstração não mostra: o desenho de sistemas que aguentam, a segurança e a proteção de dados (num contexto europeu em que o RGPD e o AI Act tornam isto uma obrigação e não uma opção), a integração com o resto da operação e o discernimento de saber quando a ferramenta rápida chega e quando é temerária. Para o setor da educação e da formação, que acompanho de perto, o desafio é preparar profissionais que saibam descrever bem um problema, ler criticamente o resultado de um modelo e reconhecer os seus limites, competências que hoje pesam mais do que a sintaxe de qualquer linguagem.
+      </p>
+
+      <!-- FECHO -->
+      <p class="closing reveal">
+        A pergunta deixou de ser apenas quais empregos a IA vai substituir. Passou a ser o que acontece quando milhões de profissionais conseguem converter uma parte do seu conhecimento em aplicações que antes não saberiam criar, e, sobretudo, o que acontece às empresas e às profissões cuja posição no mercado dependia de serem as únicas capazes de fazer essa conversão. A IA não torna toda a gente especialista em tecnologia. Começa a permitir que especialistas de muitas outras áreas usem a tecnologia para atravessar barreiras que, até agora, protegiam preços, mercados e estruturas de poder. Talvez seja aí, mais do que na substituição direta de empregos, que se encontra uma das mudanças mais fundas desta vaga.
+      </p>
+
+      <!-- FONTES -->
+      <div class="sources-block reveal">
+        <h3>Fontes e casos</h3>
+        <ol>
+          <li>Jason Walls e o ChargeRight, método NEC 220.82 e limitações do serviço: <a href="https://evchargeright.com/about" target="_blank" rel="noopener">evchargeright.com/about</a> e <a href="https://evchargeright.com/blog/nec-220-82-explained" target="_blank" rel="noopener">evchargeright.com/blog/nec-220-82-explained</a> (publicações do próprio, 2026).</li>
+          <li>Caso da empresa de canalização e da aplicação de orçamentação: relato publicado por The Spearing na rede X (2026), sem verificação independente.</li>
+          <li>Adoção de baixo código e <em>business technologists</em>: previsões e estudos da Gartner (2025-2026).</li>
+          <li>Escala do código gerado por IA e origem do termo <em>vibe coding</em>: IBM, «Vibe Coding Security Risks» (2026); Cloud Security Alliance / Georgia Tech, Vibe Security Radar (2026).</li>
+          <li>Segurança do código gerado por IA: Veracode, GenAI Code Security Report (2025); Carnegie Mellon University (2025); Escape.tech, análise de aplicações em produção (2025).</li>
+          <li>Contexto português e europeu: Comissão Europeia, State of the Digital Decade / DESI 2026 (via Observador, Tek e portais oficiais, 2026).</li>
+        </ol>
+      </div>
+
+    </article>
+  </main>
+
+  <!-- ÍNDICE LATERAL -->
+  <aside class="toc">
+    <div class="toc-label">Nesta análise</div>
+    <ol>
+      <li><a href="#s1">Duas histórias</a></li>
+      <li><a href="#s2">Do anedótico à tendência</a></li>
+      <li><a href="#s3">Democratiza-se a conversão</a></li>
+      <li><a href="#s4">A escassez que se vendia</a></li>
+      <li><a href="#s5">Quem fica exposto</a></li>
+      <li><a href="#s6">Demonstração vs. produção</a></li>
+      <li><a href="#s7">Visto de Leiria</a></li>
+    </ol>
+  </aside>
+</div>
+
+<!-- RODAPÉ -->
+<footer class="site-footer">
+  <img src="https://mbrasneves.github.io/assets/logo.png" alt="Marco Neves AI" class="footer-logo" onerror="this.style.display='none'">
+  <p class="footer-brand">Decifra a IA: Lidera o Amanhã</p>
+  <p class="footer-sub">Marco Neves AI, Consultoria e Formação em Inteligência Artificial · Leiria, Portugal</p>
+  <p class="footer-pub">Publicado em: 14 de julho de 2026 · Área: Mercado de Trabalho</p>
+  <div class="footer-links">
+    <a href="https://www.linkedin.com/in/mbrasneves/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="mailto:mbrasneves@gmail.com">mbrasneves@gmail.com</a>
+    <a href="https://web.facebook.com/marco.bras.neves" target="_blank" rel="noopener">Facebook</a>
+    <a href="https://mbrasneves.github.io/AnalisesIA/">Todas as análises</a>
+    <a href="https://mbrasneves.github.io/Novidades-IA/">Newsletter</a>
+  </div>
+  <p class="footer-copy">© 2026 Marco Neves AI</p>
+</footer>
+
+<script>
+  // scroll reveal sóbrio
+  (function(){
+    var els=document.querySelectorAll('.reveal');
+    if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
+    },{rootMargin:'0px 0px -8% 0px',threshold:0.06});
+    els.forEach(function(e){io.observe(e);});
+  })();
+
+  // índice ativo conforme a leitura
+  (function(){
+    var links=[].slice.call(document.querySelectorAll('aside.toc a'));
+    var map={};links.forEach(function(l){map[l.getAttribute('href').slice(1)]=l;});
+    var secs=[].slice.call(document.querySelectorAll('article h2[id]'));
+    if(!('IntersectionObserver' in window)||!secs.length)return;
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          links.forEach(function(l){l.classList.remove('active');});
+          if(map[en.target.id])map[en.target.id].classList.add('active');
+        }
+      });
+    },{rootMargin:'-20% 0px -70% 0px',threshold:0});
+    secs.forEach(function(s){io.observe(s);});
+  })();
+</script>
+
+</body>
+</html>
