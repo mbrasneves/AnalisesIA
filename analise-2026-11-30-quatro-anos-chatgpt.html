@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quatro anos de ChatGPT: a fronteira correu, as instituições caminharam</title>
+<meta name="doc-title" content="Quatro anos de ChatGPT: a fronteira correu, as instituições caminharam">
+<meta name="doc-date" content="2026-11-30">
+<meta name="doc-type" content="analise">
+<meta name="doc-context" content="tecnologia">
+<meta name="doc-summary" content="Em quatro anos a capacidade da IA avançou mais depressa do que a capacidade das organizações, escolas e Estados de a absorver.">
+<meta name="doc-readtime" content="15 min de leitura">
+<meta name="description" content="Análise de Marco Neves AI sobre o que se conseguiu, e o que ficou por absorver, nos quatro anos desde o lançamento do ChatGPT.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --color-bg:#0a0a0f;--color-surface:#12121a;--color-surface-2:#1a1a26;
+  --color-border:rgba(255,255,255,0.08);--color-text:#e8e8f0;--color-muted:#8888a8;
+  --color-accent:#6366f1;--color-warm:#f59e0b;--color-cool:#22d3ee;--color-highlight:#a78bfa;
+  --ctx:#a78bfa;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--color-bg);color:var(--color-text);font:400 17px/1.85 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--ctx)}
+.author-contacts{display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:flex-end;background:#0d0d18;padding:10px 28px;font-size:12px;border-bottom:1px solid var(--color-border)}
+.author-contacts a{color:var(--color-muted);text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:28px}
+.author-contacts a:hover{color:var(--color-text)}
+.author-contacts svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6}
+.article-header{max-width:1120px;margin:0 auto;padding:clamp(40px,7vw,88px) 24px 0;animation:fadeIn .9s ease both}
+.header-badges{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.badge-type{background:var(--ctx);color:#0a0a0f;font:700 11px/1 Inter,sans-serif;text-transform:uppercase;letter-spacing:2px;padding:7px 12px;border-radius:4px}
+.badge-ctx{border:1px solid;background:transparent;font:600 11px/1 Inter,sans-serif;text-transform:uppercase;letter-spacing:2px;padding:6px 12px;border-radius:4px}
+.article-title{font:800 clamp(2rem,5vw,3.6rem)/1.08 Fraunces,Georgia,serif;max-width:800px;margin:0 0 22px;text-wrap:balance;letter-spacing:-.01em}
+.article-standfirst{font-size:1.1rem;line-height:1.75;color:var(--color-muted);max-width:680px;margin:0 0 26px}
+.article-meta{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:14px;color:var(--color-muted)}
+.sep{opacity:.5}
+.header-rule{height:2px;margin-top:34px;max-width:1120px}
+.layout{max-width:1120px;margin:0 auto;padding:48px 24px 40px;display:grid;grid-template-columns:minmax(0,720px) minmax(0,260px);gap:64px;justify-content:space-between}
+article p{margin:0 0 1.5rem}
+article>section:first-child>p:first-of-type::first-letter{font:700 4.2em/.8 Fraunces,Georgia,serif;float:left;margin:.08em .1em 0 0;color:var(--ctx)}
+article h2{font:italic 600 clamp(1.55rem,3vw,2rem)/1.25 Fraunces,Georgia,serif;margin:3.2rem 0 1.2rem;text-wrap:balance}
+article strong{color:#fff;font-weight:600}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+.pull{margin:2.4rem 0;padding:6px 0 6px 24px;border-left:3px solid var(--ctx);font:italic 500 clamp(1.25rem,2.4vw,1.5rem)/1.5 Fraunces,Georgia,serif;color:#fff}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:2.2rem 0 2.6rem}
+.metric{background:var(--color-surface);border:1px solid var(--color-border);border-radius:12px;padding:20px 20px 16px;transition:border-color .25s,transform .25s}
+.metric:hover{border-color:var(--ctx);transform:translateY(-2px)}
+.metric .n{font:700 clamp(2rem,4vw,2.6rem)/1 Fraunces,Georgia,serif;color:var(--ctx);white-space:nowrap}
+.metric .c{font-size:15px;line-height:1.55;margin:10px 0 8px}
+.metric .f{font-size:12.5px;line-height:1.5;color:var(--color-muted)}
+.metric.warm .n{color:var(--color-warm)}.metric.cool .n{color:var(--color-cool)}
+.aside{position:sticky;top:28px;align-self:start;font-size:14px;line-height:1.6}
+.aside .t{font:600 12px/1 Inter,sans-serif;text-transform:uppercase;letter-spacing:2px;color:var(--color-muted);margin-bottom:14px}
+.aside ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--color-border)}
+.aside li a{display:block;padding:7px 0 7px 16px;color:var(--color-muted);text-decoration:none;margin-left:-1px;border-left:2px solid transparent}
+.aside li a.on{color:var(--color-text);border-left-color:var(--ctx)}
+.aside .rem{margin-top:20px;color:var(--color-muted)}
+.aside .bar{height:3px;background:var(--color-surface-2);border-radius:2px;margin-top:8px;overflow:hidden}
+.aside .bar i{display:block;height:100%;width:0;background:var(--ctx)}
+.refs{margin-top:3.4rem;padding-top:1.6rem;border-top:1px solid var(--color-border);font-size:14px;line-height:1.65;color:var(--color-muted)}
+.refs h3{font:600 12px/1 Inter,sans-serif;text-transform:uppercase;letter-spacing:2px;margin:0 0 14px}
+.refs ol{margin:0;padding-left:20px}.refs li{margin-bottom:6px}
+.refs a{color:var(--color-muted);text-underline-offset:3px}.refs a:hover{color:var(--ctx)}
+.site-footer{border-top:1px solid var(--color-border);background:#0d0d18;padding:48px 24px 40px;text-align:center;font-size:13px;color:var(--color-muted)}
+.footer-logo{max-width:160px;opacity:.7;margin-bottom:14px}
+.footer-brand{font:600 18px/1.3 Fraunces,Georgia,serif;color:var(--color-text);margin:0 0 6px}
+.footer-sub,.footer-pub,.footer-copy{margin:4px 0}
+.footer-links{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:center;margin:18px 0}
+.footer-links a{color:var(--color-muted);text-decoration:none}.footer-links a:hover{color:var(--ctx)}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(max-width:768px){.layout{grid-template-columns:minmax(0,1fr)}.aside{display:none}.author-contacts{justify-content:flex-start;padding:10px 20px}body{font-size:16.5px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.article-header{animation:none}.reveal{opacity:1;transform:none;transition:none}.metric{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="author-contacts">
+  <a href="https://www.linkedin.com/in/mbrasneves/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg>LinkedIn</a>
+  <a href="mailto:mbrasneves@gmail.com"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>mbrasneves@gmail.com</a>
+  <a href="https://web.facebook.com/marco.bras.neves" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg>Facebook</a>
+</div>
+
+<header class="article-header">
+  <div class="header-badges">
+    <span class="badge-type">Análise</span>
+    <span class="badge-ctx" style="border-color:#a78bfa;color:#a78bfa">Tecnologia</span>
+  </div>
+  <h1 class="article-title">Quatro anos de ChatGPT: a fronteira correu, as instituições caminharam</h1>
+  <p class="article-standfirst">Em quatro anos, a IA passou de surpreender por escrever bem a refutar uma conjetura de Erdős com oitenta anos. Porque é que, no mesmo período, só uma em cada dez empresas portuguesas a usa?</p>
+  <div class="article-meta">
+    <span>30 de novembro de 2026</span><span class="sep">·</span><span>~15 min de leitura</span><span class="sep">·</span><span>Tecnologia e sociedade</span>
+  </div>
+  <div class="header-rule" style="background:linear-gradient(90deg,#a78bfa,transparent)"></div>
+</header>
+
+<div class="layout">
+<article id="art">
+
+<section id="s1">
+<p>A 30 de novembro de 2022, a OpenAI abriu ao público uma interface de conversa assente num modelo que já existia há meses. Não havia nela nenhum avanço científico particular; havia uma decisão de produto, a de pôr um modelo de linguagem ao alcance de qualquer pessoa com um navegador. O resultado foi a adoção mais rápida de uma tecnologia de consumo de que há registo, com 100 milhões de utilizadores mensais em dois meses e, em fevereiro de 2026, 900 milhões de utilizadores ativos por semana.</p>
+<p>Quatro anos depois, a pergunta interessante já não é se a IA generativa "funciona". É outra, e mais incómoda: porque é que a distância entre aquilo que os sistemas de fronteira conseguem fazer e aquilo que as organizações, as escolas e os Estados conseguem efetivamente absorver não parou de crescer? Esta análise percorre os marcos mais relevantes de cada área desde o lançamento e defende uma tese simples, a de que o principal acontecimento destes quatro anos não foi o salto de capacidade, por mais espetacular que tenha sido, mas a assimetria de velocidades que esse salto expôs.</p>
+</section>
+
+<section id="s2" class="reveal">
+<h2>Uma escala que deixou de ser apenas tecnológica</h2>
+<p>A melhor forma de medir a escala do que aconteceu não é contar modelos, mas seguir o dinheiro e a energia. As cinco maiores empresas tecnológicas ultrapassaram os 400 mil milhões de dólares de investimento em capital em 2025, sobretudo em centros de dados, e a Agência Internacional de Energia (AIE) espera mais 75% em 2026. No mesmo ano, a procura de eletricidade dos centros de dados cresceu 17%, contra 3% da procura mundial, e a AIE projeta que, até 2030, essa procura duplique para cerca de 950 TWh, aproximadamente 3% da eletricidade consumida no planeta.</p>
+<div class="metrics">
+  <div class="metric"><div class="n">900 M</div><div class="c">Utilizadores ativos semanais do ChatGPT em fevereiro de 2026, pouco mais de três anos depois do lançamento.</div><div class="f">Fonte: Wikipedia, entrada ChatGPT (consultada em nov. 2026)</div></div>
+  <div class="metric warm"><div class="n">+17%</div><div class="c">Crescimento da procura de eletricidade dos centros de dados em 2025, face a 3% da procura mundial.</div><div class="f">Fonte: AIE, Key Questions on Energy and AI, abril de 2026</div></div>
+  <div class="metric cool"><div class="n">&gt;400 mM$</div><div class="c">Investimento em capital das cinco maiores tecnológicas em 2025, com aumento previsto de 75% em 2026.</div><div class="f">Fonte: AIE, abril de 2026</div></div>
+</div>
+<p>Estes números mudam a natureza da conversa. Uma tecnologia que pede infraestrutura energética à escala de países, que entra nos orçamentos de Estado e que passa a ser objeto de controlos de exportação deixou de ser um assunto de departamentos de informática. Em junho de 2026, três dias depois do lançamento de dois novos modelos, a Anthropic suspendeu o acesso aos mesmos para cumprir controlos de exportação do Departamento de Comércio norte-americano, repondo-o a 1 de julho, quando esses controlos foram levantados. Independentemente do juízo que se faça sobre o episódio, ele assinala uma mudança de estatuto: os modelos de fronteira passaram a ser tratados como ativos estratégicos.</p>
+</section>
+
+<section id="s3" class="reveal">
+<h2>Do texto fluente ao raciocínio verificável</h2>
+<p>A trajetória técnica destes quatro anos pode ser contada em três fases. A primeira, entre 2023 e meados de 2024, foi a da fluência e da multimodalidade: o GPT-4 (março de 2023) trouxe desempenho ao nível dos melhores candidatos em exames profissionais, o Sora (fevereiro de 2024) mostrou vídeo gerado com coerência física inédita e o GPT-4o (maio de 2024) juntou voz, imagem e texto com latência próxima da conversa humana. Em paralelo, os pesos abertos do Llama 2 (julho de 2023) criaram um ecossistema alternativo que viria a culminar, em janeiro de 2025, no DeepSeek-R1, um modelo de raciocínio aberto, treinado a uma fração do custo dos rivais, que abalou a tese de que só meia dúzia de empresas poderia competir na fronteira.</p>
+<p>A segunda fase começou em setembro de 2024, com os chamados modelos de raciocínio. A ideia é conceptualmente simples: em vez de produzir a resposta de uma vez, o sistema dedica computação a explorar caminhos antes de responder, o que corresponde a uma forma de raciocínio digital e não, como tantas vezes se diz, a um modelo que "pensa". A diferença prática foi enorme, e a matemática tornou-se o termómetro mais fiável dessa diferença, precisamente porque os seus resultados são verificáveis.</p>
+<p>A sequência fala por si. Em dezembro de 2023, o FunSearch encontrou construções novas para um problema aberto de combinatória, o primeiro resultado matemático original obtido com um modelo de linguagem. Em julho de 2024, o AlphaProof e o AlphaGeometry 2 resolveram 4 dos 6 problemas da Olimpíada Internacional de Matemática, ao nível de uma medalha de prata. Um ano depois, sistemas da OpenAI e da Google DeepMind chegaram ao ouro, resolvendo 5 dos 6 problemas em linguagem natural e dentro do tempo dado aos concorrentes. Em maio de 2025, o AlphaEvolve descobriu um algoritmo para multiplicar matrizes complexas 4×4 com 48 multiplicações, a primeira melhoria sobre o resultado de Strassen em 56 anos.</p>
+<p>A terceira fase é a da descoberta. Entre o Natal de 2025 e meados de janeiro de 2026, 15 problemas da lista de Erdős passaram a resolvidos, 11 deles com contributo de modelos de IA. Uma equipa da Google usou um agente construído sobre o Gemini Deep Think para avaliar sistematicamente 700 conjeturas classificadas como abertas nessa base de dados. E a 20 de maio de 2026 a OpenAI anunciou que um modelo interno tinha encontrado um contraexemplo para o problema das distâncias unitárias, uma conjetura formulada por Erdős em 1946, que a Quanta Magazine descreveu como a primeira prova historicamente significativa produzida por um modelo de IA.</p>
+<blockquote class="pull">A matemática tornou-se o termómetro mais fiável da IA, não por ser a aplicação mais útil, mas por ser aquela em que a resposta certa não depende de opinião.</blockquote>
+</section>
+
+<section id="s4" class="reveal">
+<h2>A ciência como primeiro destinatário real</h2>
+<p>Se há uma área em que o balanço destes quatro anos é inequivocamente positivo, é a da investigação científica. O momento simbólico foi outubro de 2024, quando o Nobel da Física distinguiu Hopfield e Hinton pelas redes neuronais artificiais e o da Química distinguiu Baker, Hassabis e Jumper pelo desenho e pela previsão de estruturas de proteínas. Mas os prémios reconheceram trabalho de anos; o que estes quatro anos acrescentaram foi a passagem da previsão de estruturas para a previsão de interações e de funções.</p>
+<p>O AlphaFold 3 (maio de 2024) estendeu a previsão às interações entre proteínas, ADN, ARN e pequenas moléculas, que é o terreno onde se desenham fármacos. O GNoME (novembro de 2023) identificou 2,2 milhões de novos materiais inorgânicos, cerca de 380 mil estáveis. O AlphaGenome (junho de 2025) passou a prever o efeito de mutações em regiões não codificantes do genoma. E, na meteorologia, o GenCast superou em dezembro de 2024 o sistema de previsão por conjuntos do Centro Europeu em 97% dos alvos avaliados, um percurso que levou, em agosto de 2026, à publicação na Nature de resultados de previsão operacional de ciclones tropicais com IA.</p>
+<p>Na medicina, o marco mais citado é o do rentosertib, da Insilico Medicine, cujo alvo terapêutico e cuja molécula foram ambos identificados com IA. O ensaio de fase 2a, com 71 doentes com fibrose pulmonar idiopática, publicado na Nature Medicine em junho de 2025, mostrou sinais encorajadores na função pulmonar, embora os próprios autores sublinhem que resultados desta fase não garantem benefício clínico nem aprovação regulamentar. É precisamente aqui que convém ser rigoroso: o encurtamento das fases iniciais é real, mas nenhum fármaco descoberto por IA chegou ainda à aprovação pela FDA.</p>
+</section>
+
+<section id="s5" class="reveal">
+<h2>Agentes: do assistente que responde ao sistema que executa</h2>
+<p>A mudança menos visível para o grande público, e talvez a mais consequente para as organizações, foi a passagem do assistente que responde ao agente que executa. Em outubro de 2024, a Anthropic apresentou um modelo capaz de ver o ecrã, mover o cursor e escrever. Em novembro do mesmo ano, o Model Context Protocol propôs uma norma aberta para ligar modelos a ferramentas e dados, adotada no ano seguinte pelos principais fornecedores. Em fevereiro de 2025, os agentes de programação começaram a ler repositórios inteiros, executar testes e fazer alterações de ponta a ponta. Em setembro, sistemas da OpenAI e da Google DeepMind atingiram desempenho de medalha de ouro nas finais mundiais de programação universitária (ICPC), e em novembro os melhores modelos passaram a resolver mais de 80% de um conjunto de tarefas reais de engenharia de software.</p>
+<p>A cibersegurança mostrou, em 2026, o que isto significa quando a capacidade atravessa um limiar. A 7 de abril, a Anthropic lançou o Project Glasswing, dando acesso restrito a um modelo não disponível ao público a cerca de 50 parceiros responsáveis por software crítico. Em poucas semanas, esses parceiros identificaram mais de dez mil vulnerabilidades de gravidade alta ou crítica; a Mozilla, por exemplo, encontrou e corrigiu 271 vulnerabilidades no Firefox 150, mais de dez vezes as que tinha encontrado na versão anterior com um modelo da geração precedente. Em junho, o programa foi alargado a cerca de 150 novas organizações.</p>
+<div class="metrics">
+  <div class="metric"><div class="n">&gt;10 000</div><div class="c">Vulnerabilidades de gravidade alta ou crítica encontradas em semanas pelos parceiros do Project Glasswing.</div><div class="f">Fonte: Anthropic, atualização de maio de 2026</div></div>
+  <div class="metric cool"><div class="n">&gt;500 mil</div><div class="c">Viagens pagas por semana em robotáxis da Waymo, sem condutor, reportadas em março de 2026.</div><div class="f">Fonte: INDmoney, a partir de dados da Waymo</div></div>
+</div>
+<p>O mesmo movimento chegou ao mundo físico. A Waymo, que começou com serviços em poucas cidades, anunciou em fevereiro de 2026 a expansão a mais de 20 novas cidades, incluindo Tóquio e Londres, e em março já ultrapassava as 500 mil viagens pagas por semana. Os modelos de visão, linguagem e ação, como o Gemini Robotics (março de 2025), começaram a transferir para robôs a capacidade de manipular objetos que nunca viram. Ainda é cedo para falar de robótica generalista, mas a direção é clara: os agentes saem do ecrã.</p>
+</section>
+
+<section id="s6" class="reveal">
+<h2>O ritmo das instituições</h2>
+<p>É ao olhar para as instituições que a assimetria se torna evidente. O AI Act, primeiro quadro legal geral para a IA, entrou em vigor a 1 de agosto de 2024, e a 2 de fevereiro de 2025 começaram a aplicar-se as proibições e o artigo 4.º, que obriga as organizações a assegurar literacia em IA a quem opera estes sistemas. Mas, perante atrasos nas normas técnicas e nas orientações, a União Europeia aprovou o Omnibus Digital sobre IA, em vigor desde 27 de julho de 2026, que adia as obrigações para os sistemas de alto risco para 2 de dezembro de 2027 e, no caso dos produtos regulados, para 2 de agosto de 2028. A regulação não recuou na sua arquitetura, mas reconheceu que não conseguia acompanhar o calendário que ela própria tinha fixado.</p>
+<p>Na educação, o padrão repete-se com variações instrutivas. Os Emirados Árabes Unidos aprovaram em maio de 2025 um currículo obrigatório de IA do pré-escolar ao 12.º ano, e a Índia anunciou a obrigatoriedade a partir do 3.º ano em 2026/27. A Coreia do Sul, pelo contrário, viu os manuais digitais com IA perderem o estatuto oficial em agosto de 2025, depois de a adoção ter ficado abaixo dos 30% e de os sindicatos terem denunciado um ritmo superior à preparação dos professores. A lição é menos sobre tecnologia do que sobre capacidade instalada: nenhum currículo sobrevive a professores que não foram preparados para o ensinar.</p>
+<p>Portugal fez, neste período, uma aposta coerente com a sua dimensão. O AMALIA, anunciado na Web Summit de 2024 e lançado em código aberto a 1 de julho de 2026, é o primeiro modelo de linguagem aberto desenvolvido para o português europeu, com um investimento inicial de 5,5 milhões de euros do PRR, mais de 60 investigadores e uma nova fase prevista até 2027. Não foi concebido para competir com os assistentes globais, mas para servir de infraestrutura soberana à Administração Pública, às universidades e às empresas. A questão estratégica que deixa em aberto é a da utilização: um modelo soberano sem adoção é um ativo parado.</p>
+</section>
+
+<section id="s7" class="reveal">
+<h2>Tensões e limites: aquilo que os marcos não mostram</h2>
+<p>Uma cronologia de marcos é, por construção, uma seleção de sucessos. Para ser honesta, tem de ser lida ao lado daquilo que ficou por resolver, e há pelo menos quatro tensões que qualquer balanço sério deve reconhecer.</p>
+<p>A primeira é a distância entre perceção e produtividade. Num ensaio controlado e aleatorizado publicado pelo METR em julho de 2025, 16 programadores experientes realizaram 246 tarefas reais nos seus próprios repositórios; com ferramentas de IA, demoraram 19% mais tempo, embora tivessem previsto ganhar 24% e, no fim, continuassem a acreditar que tinham ganho 20%. O estudo é pequeno, foi feito com ferramentas do início de 2025 e não é generalizável a todo o desenvolvimento de software, mas mostra algo que a maioria das organizações não mede: a sensação de produtividade não é produtividade.</p>
+<p>A segunda é o trabalho de entrada na carreira. A revisão de agosto de 2026 do estudo "Canaries in the Coal Mine?", do Stanford Digital Economy Lab, com dados salariais de milhões de trabalhadores norte-americanos até junho de 2026, não encontra evidência de deslocação generalizada de emprego. Mas encontra um padrão preocupante: o emprego dos trabalhadores entre os 22 e os 25 anos em profissões expostas à IA está 19% abaixo do que estaria se tivesse acompanhado o dos colegas menos expostos, e as quedas concentram-se onde a IA substitui tarefas em vez de as complementar. Se a primeira geração de profissionais deixa de ter onde aprender, o problema não é de hoje, é de daqui a dez anos.</p>
+<blockquote class="pull">A substituição cognitiva não começa pelos especialistas; começa pelas tarefas com que os especialistas aprenderam a sê-lo.</blockquote>
+<p>A terceira é a adoção real, sobretudo em Portugal. Segundo o INE, apenas 11,5% das empresas portuguesas usavam IA em 2025, contra 49,1% das grandes empresas, enquanto 38,7% das pessoas entre os 16 e os 74 anos já tinham usado estas ferramentas. O relatório da Comissão Europeia sobre a Década Digital coloca a adoção empresarial portuguesa em 15%, longe da meta europeia de 75% em 2030. E o estudo da Nova SBE sobre 2025 indica que 72% dos profissionais usam IA menos de três horas por semana e que 65% das organizações não têm qualquer política oficial sobre o seu uso. Os cidadãos adotaram a tecnologia; as organizações ainda não a integraram.</p>
+<div class="metrics">
+  <div class="metric warm"><div class="n">11,5%</div><div class="c">Empresas portuguesas que usavam IA em 2025, face a 38,7% dos residentes entre os 16 e os 74 anos.</div><div class="f">Fonte: INE, novembro de 2025</div></div>
+  <div class="metric"><div class="n">−19%</div><div class="c">Emprego dos jovens de 22 a 25 anos em profissões expostas à IA, face à trajetória dos colegas menos expostos (EUA).</div><div class="f">Fonte: Stanford Digital Economy Lab, revisão de agosto de 2026</div></div>
+  <div class="metric cool"><div class="n">+19%</div><div class="c">Tempo adicional gasto por programadores experientes com ferramentas de IA, num ensaio controlado.</div><div class="f">Fonte: METR, julho de 2025</div></div>
+</div>
+<p>A quarta tensão é a do custo e da verificação. O consumo energético referido acima não é um pormenor contabilístico, é um limite físico que já condiciona onde e a que ritmo se constroem centros de dados. E mesmo os sucessos mais celebrados pedem leitura cuidada: grande parte dos cerca de 100 problemas de Erdős que mudaram de estado com ajuda da IA entre outubro de 2025 e fevereiro de 2026 resultou de pesquisa de literatura, isto é, da identificação de soluções que já existiam, e não de matemática nova. Isso continua a ser útil, mas é diferente da narrativa de descoberta autónoma.</p>
+</section>
+
+<section id="s8" class="reveal">
+<h2>O que muda para quem decide, ensina e gere</h2>
+<p>Para os gestores, a consequência prática mais imediata é que o problema deixou de ser o acesso à tecnologia e passou a ser a sua integração. Uma organização que não tem política de uso, que não mede o efeito real das ferramentas nas tarefas e que trata a literacia em IA como uma formação pontual está a cumprir mal uma obrigação legal que existe desde fevereiro de 2025 e, sobretudo, a desperdiçar a parte da capacidade que já paga. A pergunta a fazer não é "que ferramenta compramos?", mas "que tarefas cognitivas queremos delegar, com que verificação humana e com que indicador de resultado?".</p>
+<p>Para os professores e para as escolas, os quatro anos deixam duas conclusões difíceis. A primeira é que a avaliação assente em produtos finais escritos perdeu valor diagnóstico, porque os sistemas produzem esses produtos melhor do que a maioria dos alunos; o que passa a importar é o processo, a justificação e a capacidade de verificar. A segunda é que a literacia em IA não se esgota na literacia digital nem nas competências técnicas: exige um quadro próprio, que inclua compreender o que estes sistemas fazem e não fazem, avaliar as suas respostas e decidir quando não os usar. Os exemplos dos Emirados e da Coreia mostram que o calendário só funciona quando a preparação dos professores vem primeiro.</p>
+<p>Para os decisores públicos, o ponto mais sensível é o dos jovens profissionais. Se a evidência de Stanford se confirmar noutras economias, as políticas de emprego e de formação inicial terão de compensar a erosão das tarefas de entrada, através de estágios redesenhados, de percursos de aprendizagem em contexto de trabalho e de incentivos à contratação júnior em funções onde a IA complementa e não substitui. A isto soma-se a energia: a política de IA é, cada vez mais, também política energética e de ordenamento do território.</p>
+</section>
+
+<section id="s9" class="reveal">
+<h2>A pergunta que fica</h2>
+<p>Em novembro de 2026, entre 9 e 18 de novembro, chegaram mais três gerações de modelos de fronteira de três laboratórios diferentes. A cadência dos lançamentos mede-se em semanas; a das leis, dos currículos e das reorganizações empresariais continua a medir-se em anos. É possível que essa distância se feche por si, à medida que as ferramentas se tornem mais fáceis de integrar. Mas também é possível que se torne a principal fonte de desigualdade da próxima década, entre organizações que aprenderam a delegar tarefas cognitivas com critério e organizações que se limitaram a dar acesso.</p>
+<p>A questão para os próximos quatro anos não é, portanto, até onde chega a fronteira. É quem consegue acompanhá-la, e a que preço para quem fica para trás.</p>
+</section>
+
+<div class="refs">
+  <h3>Fontes</h3>
+  <ol>
+    <li><a href="https://en.wikipedia.org/wiki/ChatGPT" target="_blank" rel="noopener">ChatGPT, utilizadores e evolução (Wikipedia, consultada em novembro de 2026)</a></li>
+    <li><a href="https://iea.org/reports/key-questions-on-energy-and-ai/executive-summary" target="_blank" rel="noopener">AIE, Key Questions on Energy and AI (abril de 2026)</a></li>
+    <li><a href="https://www.iea.org/topics/artificial-intelligence" target="_blank" rel="noopener">AIE, centros de dados e procura de eletricidade até 2030</a></li>
+    <li><a href="https://www.anthropic.com/news/fable-mythos-access" target="_blank" rel="noopener">Anthropic, acesso ao Claude Fable 5 e Mythos 5 (julho de 2026)</a></li>
+    <li><a href="https://www.techcrunch.com/2026/01/14/ai-models-are-starting-to-crack-high-level-math-problems/" target="_blank" rel="noopener">TechCrunch, modelos de IA e problemas de Erdős (janeiro de 2026)</a></li>
+    <li><a href="https://arxiv.org/abs/2601.22401" target="_blank" rel="noopener">Feng et al., Semi-Autonomous Mathematics Discovery with Gemini (arXiv, 2026)</a></li>
+    <li><a href="https://www.quantamagazine.org/how-ai-tore-through-a-mathematical-community-20260803/" target="_blank" rel="noopener">Quanta Magazine, How AI tore through a mathematical community (agosto de 2026)</a></li>
+    <li><a href="https://people.math.harvard.edu/~williams/scientificamerican2.pdf" target="_blank" rel="noopener">Scientific American, AI uncovers solutions to Erdős problems (fevereiro de 2026)</a></li>
+    <li><a href="https://www.nobelprize.org/nobel-prize-conversations-artificial-intelligence/" target="_blank" rel="noopener">Nobel Prize, Conversations: Artificial Intelligence</a></li>
+    <li><a href="https://www.news-medical.net/news/20250604/AI-designed-drug-shows-early-promise-for-lung-fibrosis-patients-in-clinical-trial.aspx" target="_blank" rel="noopener">News-Medical, ensaio de fase 2a do rentosertib (Nature Medicine, junho de 2025)</a></li>
+    <li><a href="https://philippdubach.com/posts/ai-can-now-design-drugs-in-seconds-we-still-cant-tell-you-if-they-work./" target="_blank" rel="noopener">P. Dubach, fármacos desenhados por IA e aprovação regulamentar (2026)</a></li>
+    <li><a href="https://nhlocal.github.io/AiTimeline/" target="_blank" rel="noopener">AI Timeline, anúncios WeatherNext e previsão de ciclones (2026)</a></li>
+    <li><a href="https://www.anthropic.com/glasswing" target="_blank" rel="noopener">Anthropic, Project Glasswing (abril de 2026)</a></li>
+    <li><a href="https://anthropic.com/research/glasswing-initial-update" target="_blank" rel="noopener">Anthropic, Project Glasswing: an initial update (maio de 2026)</a></li>
+    <li><a href="https://anthropic.com/news/expanding-project-glasswing" target="_blank" rel="noopener">Anthropic, Expanding Project Glasswing (junho de 2026)</a></li>
+    <li><a href="https://www.eweek.com/fr/news/waymo-16-billion-robotaxi-expansion-2026/" target="_blank" rel="noopener">eWeek, expansão da Waymo a mais de 20 cidades (fevereiro de 2026)</a></li>
+    <li><a href="https://www.indmoney.com/blog/us-stocks/waymo-vs-zoox-robotaxi-race" target="_blank" rel="noopener">INDmoney, Waymo e Zoox, viagens semanais (2026)</a></li>
+    <li><a href="https://www.whitecase.com/insight-alert/eu-ai-omnibus-enters-force-amending-ai-act" target="_blank" rel="noopener">White &amp; Case, AI Omnibus enters into force (julho de 2026)</a></li>
+    <li><a href="https://www.gibsondunn.com/eu-ai-act-omnibus-agreement" target="_blank" rel="noopener">Gibson Dunn, prazos de alto risco adiados (2026)</a></li>
+    <li><a href="https://www.wam.ae/en/article/bji6z2n-ministry-education-introduces-curriculum-public" target="_blank" rel="noopener">WAM, currículo de IA nas escolas públicas dos EAU</a></li>
+    <li><a href="https://www.analyticsinsight.net/education/top-countries-leading-ai-education-in-2026" target="_blank" rel="noopener">Analytics Insight, países e educação em IA em 2026 (Índia, Coreia do Sul)</a></li>
+    <li><a href="https://portugal.gov.pt/gc25/comunicacao/comunicados/portugal-apresenta-o-amalia-o-primeiro-modelo-de-linguagem-aberto-desenvolvido-em-portugues-europeu" target="_blank" rel="noopener">Governo de Portugal, apresentação do AMALIA (julho de 2026)</a></li>
+    <li><a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/" target="_blank" rel="noopener">METR, Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity</a></li>
+    <li><a href="https://digitaleconomy.stanford.edu/publication/canaries-in-the-coal-mine-six-facts-about-the-recent-employment-effects-of-artificial-intelligence/" target="_blank" rel="noopener">Stanford Digital Economy Lab, Canaries in the Coal Mine? (revisão de agosto de 2026)</a></li>
+    <li><a href="https://eco.sapo.pt/2025/11/21/so-115-das-empresas-portuguesas-usam-ia/" target="_blank" rel="noopener">ECO, adoção de IA pelas empresas portuguesas, dados do INE (novembro de 2025)</a></li>
+    <li><a href="https://eco.sapo.pt/2025/11/21/quase-40-das-pessoas-em-portugal-entre-16-e-74-anos-usam-ia/" target="_blank" rel="noopener">ECO, utilização de IA pelas pessoas em Portugal, dados do INE (novembro de 2025)</a></li>
+    <li><a href="https://eco.sapo.pt/2026/06/18/adocao-de-ia-pelas-empresas-portuguesas-tem-de-disparar-ate-2030-para-cumprir-meta-da-ue/" target="_blank" rel="noopener">ECO, relatório da Década Digital e meta de 2030 (junho de 2026)</a></li>
+    <li><a href="https://executivedigest.sapo.pt/?p=790500" target="_blank" rel="noopener">Executive Digest, estudo da Nova SBE sobre o estado da IA em Portugal 2025</a></li>
+  </ol>
+</div>
+
+</article>
+
+<aside class="aside" aria-label="Índice">
+  <div class="t">Nesta análise</div>
+  <ol id="toc">
+    <li><a href="#s1">A assimetria de velocidades</a></li>
+    <li><a href="#s2">Uma escala que deixou de ser tecnológica</a></li>
+    <li><a href="#s3">Do texto fluente ao raciocínio verificável</a></li>
+    <li><a href="#s4">A ciência como primeiro destinatário</a></li>
+    <li><a href="#s5">Agentes que executam</a></li>
+    <li><a href="#s6">O ritmo das instituições</a></li>
+    <li><a href="#s7">Tensões e limites</a></li>
+    <li><a href="#s8">O que muda</a></li>
+    <li><a href="#s9">A pergunta que fica</a></li>
+  </ol>
+  <div class="rem"><span id="rem">~15 min restantes</span><div class="bar"><i id="bar"></i></div></div>
+</aside>
+</div>
+
+<footer class="site-footer">
+  <img src="https://mbrasneves.github.io/assets/logo.png" alt="Marco Neves AI" class="footer-logo" onerror="this.style.display='none'">
+  <p class="footer-brand">Decifra a IA: Lidera o Amanhã</p>
+  <p class="footer-sub">Marco Neves AI · Consultoria e Formação em Inteligência Artificial · Leiria, Portugal</p>
+  <p class="footer-pub">Publicado em: 30 de novembro de 2026 · Área: Tecnologia</p>
+  <div class="footer-links">
+    <a href="https://www.linkedin.com/in/mbrasneves/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="mailto:mbrasneves@gmail.com">mbrasneves@gmail.com</a>
+    <a href="https://web.facebook.com/marco.bras.neves" target="_blank" rel="noopener">Facebook</a>
+    <a href="https://mbrasneves.github.io/AnalisesIA/">Todas as análises</a>
+    <a href="https://mbrasneves.github.io/Novidades-IA/">Newsletter</a>
+  </div>
+  <p class="footer-copy">© 2026 Marco Neves AI</p>
+</footer>
+
+<script>
+{
+const io=('IntersectionObserver' in window)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'}):null;
+document.querySelectorAll('.reveal').forEach(el=>io?io.observe(el):el.classList.add('in'));
+const art=document.getElementById('art'),rem=document.getElementById('rem'),bar=document.getElementById('bar');
+const links=[...document.querySelectorAll('#toc a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const TOTAL=15;
+function onScroll(){
+  const r=art.getBoundingClientRect(),h=r.height-innerHeight*.6;
+  const p=Math.min(1,Math.max(0,(-r.top)/Math.max(1,h)));
+  bar.style.width=(p*100)+'%';
+  const m=Math.max(0,Math.ceil(TOTAL*(1-p)));
+  rem.textContent=m?('~'+m+' min restantes'):'Leitura concluída';
+  let cur=0;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<innerHeight*.35)cur=i});
+  links.forEach((a,i)=>a.classList.toggle('on',i===cur));
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+}
+</script>
+</body>
+</html>
