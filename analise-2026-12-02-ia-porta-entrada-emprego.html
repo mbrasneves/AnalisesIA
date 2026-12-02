@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menos degraus: a IA e o estreitamento da porta de entrada no trabalho qualificado · Marco Neves AI</title>
+<meta name="doc-title" content="Menos degraus: a IA e o estreitamento da porta de entrada no trabalho qualificado">
+<meta name="doc-date" content="2026-11-30">
+<meta name="doc-type" content="analise">
+<meta name="doc-context" content="mercado-trabalho">
+<meta name="doc-summary" content="A IA ainda não destrói emprego agregado, mas está a estreitar a entrada dos jovens no trabalho qualificado, dos EUA à Coreia.">
+<meta name="doc-readtime" content="17 min de leitura">
+<meta name="description" content="Análise comparada (EUA, Alemanha, Suíça, Reino Unido, zona euro, Coreia do Sul e Portugal) sobre o efeito da IA na contratação de jovens e nos salários de entrada.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --color-bg:#0a0a0f;--color-surface:#12121a;--color-surface-2:#1a1a26;
+  --color-border:rgba(255,255,255,0.08);--color-text:#e8e8f0;--color-muted:#8888a8;
+  --color-accent:#6366f1;--color-warm:#f59e0b;--color-cool:#22d3ee;--color-highlight:#a78bfa;
+  --ctx:#22d3ee;--edge:#5a5a78;--dot:#ff4d5e;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--color-bg);color:var(--color-text);font-family:Inter,system-ui,sans-serif;font-size:17px;line-height:1.85;-webkit-font-smoothing:antialiased}
+a{color:var(--ctx);text-decoration:none}
+a:hover{text-decoration:underline}
+
+.author-contacts{display:flex;gap:22px;flex-wrap:wrap;justify-content:flex-end;padding:10px 28px;background:#0d0d18;border-bottom:1px solid var(--color-border);font-size:12px}
+.author-contacts a{color:var(--color-muted);display:inline-flex;align-items:center;gap:6px}
+.author-contacts a:hover{color:var(--color-text);text-decoration:none}
+.author-contacts a.all-link{color:var(--ctx);margin-right:auto;font-weight:600}
+.author-contacts svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6}
+
+.article-header{max-width:880px;margin:0 auto;padding:72px 28px 40px;animation:fadeIn .9s ease both}
+.header-badges{display:flex;gap:10px;margin-bottom:26px}
+.badge-type,.badge-ctx{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:5px 11px;border-radius:4px}
+.badge-type{background:var(--ctx);color:#06141a}
+.badge-ctx{border:1px solid var(--ctx);color:var(--ctx);background:transparent}
+.article-title{font-family:Fraunces,Georgia,serif;font-size:clamp(2rem,5vw,3.6rem);font-weight:800;line-height:1.08;letter-spacing:-.015em;max-width:800px}
+.article-standfirst{margin-top:24px;font-size:1.1rem;color:var(--color-muted);line-height:1.75;max-width:680px}
+.article-meta{margin-top:28px;display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--color-muted)}
+.article-meta .sep{opacity:.5}
+.header-rule{height:2px;margin-top:34px;background:linear-gradient(90deg,var(--ctx),transparent)}
+
+.layout{position:relative;max-width:1240px;margin:0 auto;padding:0 28px}
+.toc{position:fixed;top:110px;left:max(24px,calc(50% - 620px));width:200px;font-size:13px;line-height:1.5;display:none;opacity:0;pointer-events:none;transition:opacity .4s ease}
+.toc.show{opacity:1;pointer-events:auto}
+.toc p{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--color-muted);margin-bottom:14px}
+.toc a{display:block;color:var(--color-muted);padding:6px 0 6px 12px;border-left:1px solid var(--color-border)}
+.toc a.active{color:var(--color-text);border-left-color:var(--ctx)}
+.toc a:hover{text-decoration:none;color:var(--color-text)}
+.toc .remaining{margin-top:18px;font-size:12px;color:var(--color-muted)}
+@media(min-width:1280px){.toc{display:block}}
+
+article{max-width:720px;margin:0 auto;padding:24px 0 80px}
+article p{margin-bottom:1.5rem}
+article p.lead::first-letter{font-family:Fraunces,serif;float:left;font-size:4.4rem;line-height:.9;padding:6px 12px 0 0;color:var(--ctx);font-weight:700}
+article h2{font-family:Fraunces,serif;font-style:italic;font-weight:500;font-size:clamp(1.55rem,3vw,2.05rem);line-height:1.2;margin:4rem 0 1.4rem;letter-spacing:-.01em}
+article h2 .num{font-style:normal;font-family:Inter,sans-serif;font-size:12px;letter-spacing:2px;color:var(--ctx);display:block;margin-bottom:10px;font-weight:600}
+strong{color:#fff;font-weight:600}
+
+.pull{margin:2.6rem 0;padding:6px 0 6px 26px;border-left:3px solid var(--ctx);font-family:Fraunces,serif;font-size:1.45rem;line-height:1.45;color:#fff}
+
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:2.4rem 0}
+.metric{background:var(--color-surface);border:1px solid var(--color-border);border-radius:12px;padding:20px 20px 18px;transition:transform .25s ease,border-color .25s ease}
+.metric:hover{transform:translateY(-2px);border-color:rgba(34,211,238,.35)}
+.metric .n{font-family:Fraunces,serif;font-size:2.4rem;font-weight:700;line-height:1;color:var(--ctx)}
+.metric .c{font-size:14px;line-height:1.55;margin-top:10px;color:var(--color-text)}
+.metric .s{font-size:12px;line-height:1.5;margin-top:10px;color:var(--color-muted)}
+
+figure.flow{margin:2.8rem 0;background:var(--color-surface);border:1px solid var(--color-border);border-radius:14px;padding:22px 18px 14px;position:relative}
+figure.flow svg{width:100%;height:auto;display:block}
+.flow-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media(max-width:768px){figure.flow svg{min-width:760px}figure.flow{padding-top:48px}}
+figure.flow figcaption{font-size:13px;color:var(--color-muted);line-height:1.6;margin-top:10px;padding:0 6px}
+.edge{fill:none;stroke:var(--edge);stroke-width:2}
+.edge.dashed{stroke-dasharray:3 5}
+.flow-dot{fill:var(--dot)}
+.node rect:not(.band){fill:var(--color-surface-2);stroke:rgba(255,255,255,.14);stroke-width:1.2}
+.node .band{stroke:none}
+.node text{fill:var(--color-text);font-family:Inter,sans-serif}
+.node .t{font-size:17px;font-weight:600}
+.node .s{font-size:13px;fill:var(--color-muted)}
+.node .lab{font-size:11px;font-weight:700;letter-spacing:1.6px;fill:#06141a}
+.elabel{font-family:Inter,sans-serif;font-size:12.5px;fill:var(--color-muted)}
+.pausebtn{position:absolute;top:12px;right:12px;background:transparent;border:1px solid var(--color-border);color:var(--color-muted);font:12px Inter,sans-serif;padding:4px 10px;border-radius:6px;cursor:pointer}
+.pausebtn:hover{color:var(--color-text)}
+
+.sources{margin-top:4rem;padding-top:2rem;border-top:1px solid var(--color-border);font-size:14px;line-height:1.65;color:var(--color-muted)}
+.sources h3{font-family:Fraunces,serif;font-weight:500;font-size:1.2rem;color:var(--color-text);margin-bottom:1rem}
+.sources ol{padding-left:1.2rem}
+.sources li{margin-bottom:.55rem}
+
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.article-header{animation:none}}
+
+.site-footer{border-top:1px solid var(--color-border);padding:56px 28px 64px;text-align:center;font-size:13px;color:var(--color-muted);line-height:1.7}
+.footer-logo{max-width:160px;opacity:.7;margin-bottom:18px}
+.footer-brand{font-family:Fraunces,serif;font-size:1.25rem;color:var(--color-text);margin-bottom:6px}
+.footer-links{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+.footer-links a{color:var(--color-muted)}
+.footer-links a:hover{color:var(--ctx)}
+.footer-copy{opacity:.6}
+
+@media(max-width:768px){
+  body{font-size:16px}
+  .article-header{padding:48px 20px 28px}
+  .layout{padding:0 20px}
+  .author-contacts{justify-content:center;padding:10px 16px}
+  .pull{font-size:1.25rem}
+}
+</style>
+</head>
+<body>
+
+<div class="author-contacts">
+  <a href="https://mbrasneves.github.io/AnalisesIA/" class="all-link"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Todas as análises</a>
+  <a href="https://www.linkedin.com/in/mbrasneves/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg>LinkedIn</a>
+  <a href="mailto:mbrasneves@gmail.com"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>mbrasneves@gmail.com</a>
+  <a href="https://web.facebook.com/marco.bras.neves" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg>Facebook</a>
+</div>
+
+<header class="article-header">
+  <div class="header-badges">
+    <span class="badge-type">Análise</span>
+    <span class="badge-ctx">Mercado de Trabalho</span>
+  </div>
+  <h1 class="article-title">Menos degraus: a IA e o estreitamento da porta de entrada no trabalho qualificado</h1>
+  <p class="article-standfirst">Os dados agregados dizem que não há crise de emprego. Os dados sobre quem está a tentar entrar dizem outra coisa, nos Estados Unidos, na Alemanha, no Reino Unido e na Coreia do Sul. E se o problema não for o emprego que se perde, mas aquele que nunca chega a existir?</p>
+  <div class="article-meta">
+    <span>30 de novembro de 2026 (atualizado a 2 de dezembro)</span><span class="sep">·</span>
+    <span>~17 min de leitura</span><span class="sep">·</span>
+    <span>IA, emprego jovem e salários</span>
+  </div>
+  <div class="header-rule"></div>
+</header>
+
+<div class="layout">
+<nav class="toc" aria-label="Índice">
+  <p>Nesta análise</p>
+  <a href="#s1">O paradoxo dos agregados</a>
+  <a href="#s2">Estados Unidos</a>
+  <a href="#s3">Alemanha, Suíça e Reino Unido</a>
+  <a href="#s4">Zona euro e Coreia do Sul</a>
+  <a href="#s5">Salários e experiência</a>
+  <a href="#s6">O que complica a tese</a>
+  <a href="#s7">Portugal e a formação</a>
+  <a href="#s8">A pergunta que fica</a>
+  <div class="remaining" id="remaining"></div>
+</nav>
+
+<article>
+
+<p class="lead reveal">Durante mais de um século, as carreiras de escritório começaram pelo trabalho que ninguém queria fazer: a primeira versão de um relatório, a limpeza de uma base de dados, a pesquisa de jurisprudência, o teste repetitivo de um módulo de software. Esse trabalho era mal pago e pouco reconhecido, mas tinha uma função que raramente aparecia nas descrições de funções, a de converter conhecimento de manual em discernimento profissional. É precisamente esse trabalho, codificável, rotineiro e verificável, que os sistemas de IA generativa executam hoje com rapidez e custo marginal próximo de zero. A pergunta que esta análise procura responder não é se a IA vai destruir empregos em massa, questão para a qual a evidência disponível ainda não dá resposta afirmativa, mas outra, mais precisa e mais incómoda: o que acontece a uma economia quando o primeiro degrau da escada profissional começa a estreitar-se, sem despedimentos, sem manchetes, simplesmente porque deixa de se contratar?</p>
+
+<h2 id="s1" class="reveal"><span class="num">01 · CONTEXTO</span>O paradoxo dos agregados</h2>
+
+<p class="reveal">O primeiro dado a reter é desconcertante para quem espera uma catástrofe. A OCDE, no seu Employment Outlook de julho de 2026, regista taxas de emprego em máximos históricos, com uma média de 72,1% no primeiro trimestre do ano, e não encontra evidência de que o uso empresarial da IA esteja a provocar uma quebra generalizada da procura de trabalho. O Budget Lab de Yale, em parceria com a Brookings, chegou a conclusão semelhante para os Estados Unidos: a distribuição dos trabalhadores por níveis de exposição à IA manteve-se surpreendentemente estável desde o lançamento do ChatGPT, e os desempregados não são, em média, mais expostos à IA do que eram antes. Na Dinamarca, onde os registos administrativos permitem ligar inquéritos de adoção a salários e horas de trabalho, Anders Humlum e Emilie Vestergaard estimaram efeitos nulos e precisos dos assistentes de IA sobre rendimentos e horas, excluindo impactos superiores a 2% dois anos depois do lançamento do ChatGPT.</p>
+
+<p class="reveal">Ao mesmo tempo, a curva de capacidade não abranda. O METR, que mede a duração das tarefas que os agentes de fronteira conseguem completar de forma autónoma com 50% de fiabilidade, documenta uma duplicação aproximadamente a cada sete meses ao longo dos últimos seis anos. A tensão entre estas duas séries (capacidade a crescer exponencialmente, emprego agregado estável) é o ponto de partida desta análise. A hipótese que os dados de 2026 tornam cada vez mais plausível é a de que o ajustamento não está a ocorrer no stock de emprego, mas no fluxo de entrada, e que por isso não aparece nas estatísticas que habitualmente consultamos.</p>
+
+<div class="pull reveal">O ajustamento não está a ocorrer no stock de emprego, mas no fluxo de entrada. Por isso não aparece nas estatísticas que habitualmente consultamos.</div>
+
+<h2 id="s2" class="reveal"><span class="num">02 · ESTADOS UNIDOS</span>O emprego que nunca chega a existir</h2>
+
+<p class="reveal">O relatório <em>Fewer Rungs, New Bridges</em>, publicado em novembro de 2026 pelo Burning Glass Institute para a RAISE US, uma iniciativa bipartidária norte-americana, é o retrato mais completo até agora deste fenómeno. Com base em anúncios de emprego, percursos profissionais de milhões de trabalhadores e dados federais, os autores concluem que, no terço de ocupações mais expostas à IA, as funções em que a IA ajuda o trabalhador cresceram 1,4 milhões entre 2023 e 2025, enquanto aquelas em que a IA executa grande parte do trabalho perderam 820 mil. Em agosto de 2026, os setores financeiro, segurador, da informação e dos serviços profissionais empregavam cerca de 1,5 milhões de pessoas a menos do que a tendência de 2005 a 2019 faria prever, e os autores sublinham que essas pessoas não foram despedidas: simplesmente não foram contratadas. Nas indústrias que mais adotaram IA, a percentagem de anúncios dirigidos a principiantes ficou, entre julho de 2025 e junho de 2026, 3% a 8% abaixo da média de cada setor.</p>
+
+<div class="metrics reveal">
+  <div class="metric"><div class="n">1,5 M</div><div class="c">empregos de escritório abaixo da tendência pré-pandemia nos EUA (ago. 2026)</div><div class="s">Burning Glass Institute / RAISE US, nov. 2026</div></div>
+  <div class="metric"><div class="n">−19%</div><div class="c">emprego dos 22 aos 25 anos em ocupações expostas, face aos pares menos expostos</div><div class="s">Stanford Digital Economy Lab, dados ADP até jun. 2026</div></div>
+  <div class="metric"><div class="n">−13%</div><div class="c">rendimentos iniciais dos diplomados nos cursos 10% mais expostos à IA</div><div class="s">US Census Bureau, CES-WP-26-56, set. 2026</div></div>
+</div>
+
+<p class="reveal">Os dados de salários processados pela ADP, analisados por Erik Brynjolfsson, Bharat Chandar e Ruyu Chen no Stanford Digital Economy Lab, apontam na mesma direção e com o mesmo mecanismo. Na revisão de agosto de 2026, que cobre milhões de trabalhadores até junho, os autores não encontram deslocação generalizada de emprego na economia, mas constatam que o emprego dos jovens entre os 22 e os 25 anos nas ocupações mais expostas está 19% abaixo do que estaria se tivesse acompanhado o dos pares em ocupações menos expostas, sem diferença comparável entre os trabalhadores experientes. A divergência alargou-se continuamente desde que foi documentada pela primeira vez em agosto de 2025, opera sobretudo pela redução das contratações e concentra-se nas ocupações onde a IA substitui tarefas, e não naquelas onde as complementa.</p>
+
+<p class="reveal">O US Census Bureau acrescentou em setembro de 2026 uma peça que faltava, a dos diplomados. O estudo de Cody Orr, Lee Tucker e Lawrence Warren, que cobre cerca de 29% das licenciaturas atribuídas nos Estados Unidos entre 2016 e 2024, conclui que os diplomados dos cursos situados no decil de maior exposição à IA (informática, matemática, contabilidade, jornalismo, várias engenharias) viram a probabilidade de emprego inicial cair 5 pontos percentuais após o lançamento do ChatGPT, e os rendimentos iniciais cair 13%, em parte porque muitos aceitaram primeiros empregos em setores de salários mais baixos, como o comércio e a restauração. Os efeitos atenuam-se à medida que os diplomados se afastam da entrada no mercado, mas permanecem substanciais para os cursos mais expostos.</p>
+
+<p class="reveal">Há ainda um indicador que vem de dentro das próprias empresas de IA. A Anthropic publicou em outubro de 2026 um estudo sobre a sua organização interna, que descreve uma empresa onde, em agosto, os agentes de IA dirigidos pelos trabalhadores já registavam seis vezes mais horas de trabalho do que os próprios trabalhadores. No mesmo período, a percentagem de juniores nos departamentos técnicos desceu de 21% para 14%, e cerca de um terço dos gestores de aprendizagem automática e um quinto dos de engenharia de software disseram contratar menos por causa da IA, embora o estudo reconheça não conseguir estabelecer causalidade. Uma empresa na fronteira tecnológica não é a economia, mas é frequentemente o seu indicador avançado.</p>
+
+<p class="reveal">O sinal mais recente chegou a 1 de dezembro de 2026, e de uma empresa europeia que vive precisamente das ferramentas de quem programa. A JetBrains, fundada em Praga há 26 anos e criadora do IntelliJ IDEA e da linguagem Kotlin, anunciou pela voz do seu diretor executivo, Kirill Skrygan, um Programa de Saída Voluntária e Apoio que oferece aos trabalhadores elegíveis a possibilidade de deixar a empresa com uma compensação. A justificação é explícita: a IA está a mudar a forma como o software é desenvolvido e aquilo de que os clientes precisam, pelo que a empresa passará a ter uma equipa globalmente menor e a deslocar pessoas entre iniciativas. A JetBrains garantiu que não haverá despedimentos forçados, mas não divulgou quantos trabalhadores são elegíveis nem quantas saídas pretende (a sua dimensão rondava, em 2026, as 2800 pessoas); ainda assim, o anúncio é revelador por duas razões. A primeira é que o ajustamento deixa de se limitar ao fluxo de entrada e começa a tocar o stock de trabalhadores qualificados, ainda que pela via voluntária e não pelo despedimento. A segunda é que a aposta estratégica da empresa, a plataforma JetBrains Air, se define como um sistema aberto para o desenvolvimento de software agêntico, com componentes para executar agentes em equipa e para governar o seu acesso, as suas políticas, a sua utilização e os seus custos. Nas palavras da própria empresa, a IA consegue produzir código, mas as organizações continuam a ter de produzir software, e é nessa distância, a da orquestração e da responsabilidade sobre o trabalho dos agentes, que a empresa que fornece as ferramentas de trabalho aos programadores está a reorganizar-se.</p>
+
+<h2 id="s3" class="reveal"><span class="num">03 · EUROPA</span>Alemanha, Suíça e Reino Unido: o mesmo padrão, causas disputadas</h2>
+
+<p class="reveal">Os números alemães são os mais impressionantes da Europa e, ao mesmo tempo, os mais disputados quanto à sua causa. A análise do Indeed sobre os seus próprios anúncios, divulgada em setembro de 2026, mostra que os anúncios explicitamente dirigidos a principiantes (Junior, Trainee, Einsteiger) estavam em julho de 2026 46% abaixo do nível de 2019, depois de terem atingido em julho de 2022 um pico até 75% acima dessa média. A queda atingiu 26 de 28 grupos profissionais, com os casos mais extremos nas aplicações e soluções informáticas (−77%), no marketing (−75%) e na gestão de projetos (−60%), enquanto só a saúde e a hotelaria e restauração cresceram. Nos grupos profissionais em que a IA pode assumir ou apoiar mais de 60% das tarefas, os anúncios de entrada, estágios e trabalho de estudante eram cerca de metade dos de 2019; nos grupos com potencial inferior a 40%, estavam ao nível de 2019 ou acima.</p>
+
+<div class="metrics reveal">
+  <div class="metric"><div class="n">−46%</div><div class="c">anúncios de emprego para principiantes na Alemanha, jul. 2026 face a 2019</div><div class="s">Indeed Alemanha, via Personalwirtschaft, set. 2026</div></div>
+  <div class="metric"><div class="n">372 mil</div><div class="c">diplomados do ensino superior desempregados na Alemanha em agosto, máximo histórico</div><div class="s">Bundesagentur für Arbeit, nov. 2026</div></div>
+  <div class="metric"><div class="n">+50%</div><div class="c">anúncios de aprendizagem (Ausbildung) na Alemanha face a 2019</div><div class="s">Indeed Alemanha, ago. 2025 a jul. 2026</div></div>
+</div>
+
+<p class="reveal">Em novembro de 2026, a Agência Federal de Emprego alemã reportou um máximo histórico de 372 mil diplomados do ensino superior desempregados em agosto, com os menores de 30 anos como grupo mais atingido, e atribuiu o aumento à fraqueza da economia e ao uso crescente da IA, com particular incidência nos lugares de entrada. Convém, porém, manter a proporção: a taxa de desemprego dos diplomados alemães era, em 2025, de 3,3%, cerca de metade da média da população. O problema alemão não é ainda de desemprego elevado dos qualificados, é de uma tendência de agravamento concentrada em quem chega.</p>
+
+<p class="reveal">A Suíça oferece um segundo ponto de comparação, com uma economia muito diferente. O relatório de IA de 2026 da plataforma Jobs.ch, baseado em 7,3 milhões de anúncios entre 2019 e 2025, conclui que a percentagem de anúncios para principiantes em 2025 ficou quase um terço abaixo da média de 2019 a 2022, e que nas funções expostas à IA a percentagem de lugares júnior caiu 16% enquanto a de perfis séniores subiu 26%. A interpretação dos autores é a de que as empresas passaram a preferir experiência mesmo para tarefas mais simples. O mesmo fenómeno aparece, com outra lente, no barómetro de emprego e IA da PwC para a Alemanha: as funções de entrada expostas à IA que foram "senioradas", isto é, redesenhadas para exigir competências tradicionalmente reservadas aos mais experientes, cresceram 35% desde 2019, enquanto as restantes funções de entrada diminuíram, e as funções júnior mais expostas são sete vezes mais propensas a exigir liderança e pensamento estratégico do que as menos expostas.</p>
+
+<p class="reveal">No Reino Unido, a contração é mais abrupta e mais claramente misturada com fatores de custo. Segundo a Adzuna, em julho de 2026 estavam anunciadas 8 383 vagas para diplomados, menos 45,6% do que um ano antes e o valor mais baixo desde que a plataforma começou a medir este indicador, em 2016. O Indeed mede uma queda bem menor, de cerca de 7% em termos homólogos, ainda que para o nível mais baixo para a época desde 2020. A diferença entre as duas fontes é um lembrete metodológico importante, e os próprios observadores britânicos associam a contração tanto à IA como ao aumento dos custos laborais e à incerteza económica.</p>
+
+<h2 id="s4" class="reveal"><span class="num">04 · ZONA EURO E ÁSIA</span>O BCE e o laboratório coreano</h2>
+
+<p class="reveal">O Banco Central Europeu dedicou ao tema uma caixa do Boletim Económico de 2026, assinada por David Chaloupka e António Dias da Silva. Os autores mostram que, entre o primeiro trimestre de 2023 e o primeiro de 2026, o emprego dos jovens na zona euro caiu 18,6% nas tecnologias de informação e comunicação, 5,3% nos serviços profissionais e 3,1% nos serviços financeiros, precisamente os setores intensivos em conhecimento mais expostos à IA. A taxa de desemprego jovem subiu para 15,1%, e o rácio entre o desemprego jovem e o desemprego total passou de 2,1 para 2,4, num período em que o desemprego geral desceu para 6,3%. A conclusão do BCE é, ainda assim, prudente: comparada com o crescimento do PIB, a evolução do emprego jovem é globalmente compatível com a dinâmica cíclica normal, depois de um período de criação de emprego invulgarmente forte.</p>
+
+<p class="reveal">A Coreia do Sul é, porventura, o caso mais nítido fora dos Estados Unidos. Num estudo de agosto de 2026, o Banco da Coreia mostrou que, entre junho de 2022 e junho de 2026, os empregos ocupados por jovens dos 15 aos 29 anos diminuíram 285 mil, dos quais 268 mil, ou 94%, em indústrias altamente expostas à IA, como os serviços de informação (−31,4%), a edição (−27,4%), a programação (−16,6%) e os serviços profissionais (−11,6%). No mesmo período, o emprego das pessoas na casa dos 50 anos aumentou 230 mil. O banco central é explícito quanto à cautela: o declínio demográfico terá tido um papel importante, e a IA terá sobretudo acelerado uma tendência já existente de estreitamento da escada de carreira dos jovens. Num relatório posterior, de outubro, o mesmo banco sublinha que a taxa de emprego jovem desceu 2,8 pontos percentuais desde 2023 e que a percentagem de jovens em trabalho temporário ou à jorna subiu 1,3 pontos, uma deterioração simultânea em quantidade e em qualidade.</p>
+
+<div class="metrics reveal">
+  <div class="metric"><div class="n">94%</div><div class="c">da perda de emprego jovem na Coreia do Sul (jun. 2022 a jun. 2026) ocorreu em indústrias expostas à IA</div><div class="s">Banco da Coreia, ago. 2026</div></div>
+  <div class="metric"><div class="n">−18,6%</div><div class="c">emprego jovem nas TIC da zona euro, 1.º trim. 2023 a 1.º trim. 2026</div><div class="s">BCE, Boletim Económico 5/2026</div></div>
+  <div class="metric"><div class="n">−45,6%</div><div class="c">vagas anunciadas para diplomados no Reino Unido, jul. 2026 face a jul. 2025</div><div class="s">Adzuna, ago. 2026</div></div>
+</div>
+
+<h2 id="s5" class="reveal"><span class="num">05 · SALÁRIOS</span>O prémio da experiência e a escada partida</h2>
+
+<p class="reveal">A hipótese mais comum, a de que a IA vai fazer cair os salários de quem continua empregado, não encontra ainda suporte nos dados. O que os dados mostram é uma bifurcação. J. Scott Davis, do Federal Reserve de Dallas, observou em fevereiro de 2026 que, desde o outono de 2022, o salário semanal médio nos Estados Unidos subiu 7,5%, mas nas indústrias mais expostas à IA subiu 8,5%, e no design de sistemas informáticos chegou aos 16,7%, ao mesmo tempo que o emprego nesses setores recuava, com as quedas concentradas nos menores de 25 anos. Se a IA estivesse simplesmente a automatizar empregos, nota o autor, salários e emprego deveriam cair juntos. A explicação proposta assenta na distinção entre conhecimento codificado, o que se aprende nos livros, e conhecimento tácito, o que só a experiência dá: a IA substitui o primeiro e amplifica o segundo, e por isso substitui o recém-diplomado ao mesmo tempo que valoriza o profissional experiente.</p>
+
+<p class="reveal">O ajustamento salarial, quando existe, concentra-se portanto na entrada. É isso que mostram os 13% de quebra nos rendimentos iniciais dos diplomados mais expostos, documentados pelo Census Bureau, e é isso que explica a observação do estudo de Stanford de que, até agora, o ajustamento se faz pelo emprego e não pelo salário base. As expectativas apontam, contudo, para alguma pressão mais ampla: num inquérito do Indeed Hiring Lab a economistas, 57% esperam pressão descendente sobre os salários dos diplomados no ano seguinte, contra 34% para os trabalhadores sem diploma.</p>
+
+<figure class="flow reveal" aria-label="Diagrama do fluxo da escada de carreira">
+  <button class="pausebtn" type="button" id="flowToggle" aria-pressed="false">Pausar fluxo</button>
+  <div class="flow-scroll"><svg id="ladder" viewBox="0 0 1200 520" role="img" aria-labelledby="ladderTitle">
+    <title id="ladderTitle">Fluxo da formação para a carreira: a IA substitui tarefas codificadas na entrada e amplifica a experiência no topo</title>
+    <defs>
+      <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5a5a78"/></marker>
+    </defs>
+    <g class="edges">
+      <path id="e1" class="edge" d="M210 330 L300 330" marker-end="url(#arrow)" data-flow data-dots="1" data-speed="55"/>
+      <path id="e2" class="edge" d="M510 330 L600 330" marker-end="url(#arrow)" data-flow data-dots="1" data-speed="70"/>
+      <path id="e3" class="edge" d="M810 330 L900 330" marker-end="url(#arrow)" data-flow data-dots="1" data-speed="70"/>
+      <path id="e4" class="edge" d="M110 384 C110 470 250 470 330 470" marker-end="url(#arrow)" data-flow data-dots="2" data-speed="80"/>
+      <path id="e5" class="edge dashed" d="M600 150 C470 170 420 220 410 268" marker-end="url(#arrow)" data-flow data-dots="2" data-speed="90"/>
+      <path id="e6" class="edge" d="M790 150 C930 170 990 220 1000 268" marker-end="url(#arrow)" data-flow data-dots="3" data-speed="90"/>
+    </g>
+    <g class="flow-layer"></g>
+    <g class="nodes">
+      <g class="node"><rect x="10" y="276" width="200" height="108" rx="12"/><rect class="band" x="10" y="276" width="200" height="26" rx="12" fill="#a78bfa"/><rect class="band" x="10" y="290" width="200" height="12" fill="#a78bfa"/><text class="lab" x="24" y="294">FORMAÇÃO</text><text class="t" x="24" y="334">Diplomados</text><text class="s" x="24" y="358">conhecimento codificado</text></g>
+      <g class="node"><rect x="310" y="276" width="200" height="108" rx="12"/><rect class="band" x="310" y="276" width="200" height="26" rx="12" fill="#8888a8"/><rect class="band" x="310" y="290" width="200" height="12" fill="#8888a8"/><text class="lab" x="324" y="294">ENTRADA</text><text class="t" x="324" y="334">Júnior</text><text class="s" x="324" y="358">menos vagas, mais exigência</text></g>
+      <g class="node"><rect x="610" y="276" width="200" height="108" rx="12"/><rect class="band" x="610" y="276" width="200" height="26" rx="12" fill="#22d3ee"/><rect class="band" x="610" y="290" width="200" height="12" fill="#22d3ee"/><text class="lab" x="624" y="294">INTERMÉDIO</text><text class="t" x="624" y="334">Profissional</text><text class="s" x="624" y="358">conhecimento tácito</text></g>
+      <g class="node"><rect x="910" y="276" width="200" height="108" rx="12"/><rect class="band" x="910" y="276" width="200" height="26" rx="12" fill="#22d3ee"/><rect class="band" x="910" y="290" width="200" height="12" fill="#22d3ee"/><text class="lab" x="924" y="294">SÉNIOR</text><text class="t" x="924" y="334">Especialista</text><text class="s" x="924" y="358">prémio da experiência ↑</text></g>
+      <g class="node"><rect x="600" y="96" width="190" height="96" rx="12"/><rect class="band" x="600" y="96" width="190" height="26" rx="12" fill="#f59e0b"/><rect class="band" x="600" y="110" width="190" height="12" fill="#f59e0b"/><text class="lab" x="614" y="114">IA E AGENTES</text><text class="t" x="614" y="152">Execução</text><text class="s" x="614" y="176">tarefas cognitivas</text></g>
+      <g class="node"><rect x="340" y="434" width="250" height="72" rx="12"/><text class="t" x="356" y="466">Fora da área</text><text class="s" x="356" y="490">comércio, restauração, precariedade</text></g>
+    </g>
+    <text class="elabel" x="230" y="205">substitui tarefas de entrada</text>
+    <text class="elabel" x="1012" y="205">amplifica a experiência</text>
+  </svg></div>
+  <figcaption>O diagrama lê-se sem animação. Os pontos mostram o fluxo de pessoas e de trabalho: a passagem da formação para a entrada estreita-se, parte dos diplomados desvia-se para fora da sua área, e a IA retira tarefas codificadas à entrada ao mesmo tempo que reforça o valor de quem já tem experiência. Síntese a partir de Burning Glass Institute, Stanford, Census Bureau e Fed de Dallas.</figcaption>
+</figure>
+
+<p class="reveal">É aqui que reside o risco estrutural mais sério, e que nenhuma das séries agregadas capta. Se a IA substitui as tarefas através das quais os juniores adquiriam conhecimento tácito, e se o conhecimento tácito é precisamente o que a IA não substitui e o que o mercado mais valoriza, então a economia está a consumir o seu stock de experiência sem o repor. O relatório do Burning Glass Institute formula o problema de outro modo, ao notar que em quase metade daquilo que falta a um principiante para progredir, a IA ajuda sobretudo os trabalhadores experientes, alargando a vantagem de quem já está dentro. A questão deixa de ser quantos empregos existem hoje e passa a ser quem estará em condições de ocupar os lugares séniores daqui a dez anos.</p>
+
+<div class="pull reveal">A economia pode estar a consumir o seu stock de experiência sem o repor. Sem juniores, quem chega a sénior?</div>
+
+<h2 id="s6" class="reveal"><span class="num">06 · TENSÕES E LIMITES</span>O que complica a tese</h2>
+
+<p class="reveal">Uma análise séria tem de reconhecer que a atribuição causal à IA continua contestada, e que os contra-argumentos não são marginais. O primeiro é o ciclo económico. As empresas cortam primeiro na contratação de principiantes quando a incerteza aumenta, e 2023 a 2026 foi um período de subida de juros, abrandamento industrial na Alemanha e aumento de custos laborais no Reino Unido. A economista do Indeed responsável pela análise alemã, Virginia Sondergeld, afirma que os dados atuais ainda não permitem provar um efeito da IA, e atribui a queda sobretudo à fraqueza da economia; o mesmo levantamento mostra, aliás, que a divergência entre profissões mais e menos expostas começou na primavera de 2022, antes do lançamento do ChatGPT. O BCE chega a uma conclusão próxima para a zona euro.</p>
+
+<p class="reveal">O segundo contra-argumento é o trabalho remoto. Um estudo de Lambert e Schindler, citado pela Stepstone em julho de 2026, conclui que, quando se considera em conjunto a exposição à IA e a percentagem de funções compatíveis com teletrabalho, o efeito autónomo da IA praticamente desaparece, concentrando-se a quebra nas funções fortemente digitais e remotas. Num inquérito da mesma plataforma, apenas 17% das empresas atribuíam a quebra das contratações de entrada à substituição por IA e automação. O terceiro é a demografia, que o Banco da Coreia identifica como fator principal no seu próprio país. O quarto é a distância entre capacidade técnica e adoção efetiva, documentada pela própria Anthropic em março de 2026, quando mostrou que a cobertura real de tarefas pela IA é ainda uma fração da teoricamente possível.</p>
+
+<p class="reveal">Há ainda uma correção importante à narrativa dominante sobre quem perde. O relatório do Burning Glass Institute mostra que os trabalhadores sem licenciatura ocupam 80% dos empregos que a IA tem maior probabilidade de substituir, contra 64% do emprego total, e que a maioria das "pontes" para sair desses empregos conduz a funções que exigem diploma. O risco não recai apenas sobre a classe média qualificada; recai, de forma ainda mais acentuada, sobre o trabalho administrativo de quem não tem diploma, e sobre o diploma enquanto porta de acesso às saídas. Nada disto anula a tese do estreitamento da entrada, mas obriga a formulá-la com rigor: a IA é um dos fatores, e possivelmente um acelerador, de uma contração da entrada que tem várias causas sobrepostas, e a sua parte relativa vai provavelmente aumentar à medida que a adoção avança.</p>
+
+<h2 id="s7" class="reveal"><span class="num">07 · IMPLICAÇÕES</span>Portugal, a formação e as pontes</h2>
+
+<p class="reveal">Portugal não dispõe ainda de um estudo comparável aos que aqui se citam, e essa ausência é, em si mesma, um dado. O economista Marlon Francisco, da Nova SBE, sugeria em dezembro de 2025 que a estrutura da economia portuguesa, com forte peso de setores de baixa produtividade como o turismo e a restauração, menos expostos à IA, poderá ter retardado o efeito, mas alertava para o risco de feridas duradouras nos salários e nas carreiras se o fenómeno chegar aos recém-diplomados portugueses. O ponto de partida não é confortável: segundo dados citados pelo ManpowerGroup, a taxa de desemprego jovem em Portugal era de 20,1% em julho de 2026, contra 5,7% na população em geral, e 71% dos empregadores portugueses mantiveram ou aumentaram apenas ligeiramente a contratação em início de carreira no último ano. O Fórum Económico Mundial e a PwC estimam que 37% dos jovens trabalhadores estejam em funções altamente expostas à IA.</p>
+
+<p class="reveal">Para as escolas, os politécnicos e as universidades, a primeira consequência é que a separação entre formação e primeira experiência profissional deixou de ser sustentável. Se as empresas deixam de oferecer os anos de aprendizagem que transformavam conhecimento codificado em discernimento, alguém tem de os oferecer, e a formação terá de incorporar trabalho real, avaliado em contexto, muito antes da obtenção do diploma. O dado alemão sobre a aprendizagem é aqui revelador: enquanto os anúncios de entrada caíam para menos de metade, os anúncios de aprendizagem estavam 50% acima de 2019, e no desenvolvimento de software os lugares de entrada passaram de dez para três em cada dez anúncios, enquanto as aprendizagens estavam 27% acima. Para um país com um ensino profissional e cursos técnicos superiores profissionais em expansão, é uma pista a não ignorar.</p>
+
+<p class="reveal">A segunda consequência diz respeito ao que se ensina. Se as funções júnior que sobrevivem são as que foram "senioradas", então os jovens que entram precisam de competências que antes se adquiriam ao longo de anos: julgar a qualidade de um resultado, decidir o que delegar, verificar o que um agente produz e responder pelo resultado final. O Burning Glass Institute recomenda aos educadores que construam e validem competências duráveis e que integrem competências aplicadas de IA em todos os programas; acrescentaria que essas competências aplicadas não podem ficar pelo uso de ferramentas, devem incluir a gestão de agentes não humanos como forma de organização do trabalho. Para os empregadores, a recomendação é simples e contraintuitiva: continuar a contratar e formar principiantes mesmo quando a IA parece torná-los dispensáveis, porque são eles a reserva de experiência de que a empresa vai precisar. Para os decisores públicos, as 98 pontes identificadas nos Estados Unidos, transições já existentes entre funções que a IA erode e funções que reforça, com um aumento salarial típico de 35%, sugerem que a política de emprego deve passar a mapear e financiar percursos, e não apenas qualificações.</p>
+
+<h2 id="s8" class="reveal"><span class="num">08 · EM ABERTO</span>A pergunta que fica</h2>
+
+<p class="reveal">O que os dados de 2026 mostram, nos Estados Unidos, na Alemanha, na Suíça, no Reino Unido, na zona euro e na Coreia do Sul, não é uma crise de emprego, é uma alteração silenciosa da forma como se entra no trabalho qualificado. Essa alteração tem várias causas, e a IA não é ainda a principal em todos os países, mas é a única que cresce de forma previsível e cumulativa. As crises de emprego clássicas deixam marcas visíveis, despedimentos, filas, protestos; esta deixa apenas ausências, currículos sem resposta e carreiras que não começam. É por isso que a pergunta decisiva não é estatística, é institucional: quando as empresas deixam de assumir o custo de formar quem começa, quem o vai assumir, e com que modelo de formação, antes que o défice de experiência se torne visível no topo das organizações, onde já será tarde para o corrigir?</p>
+
+<section class="sources reveal">
+  <h3>Fontes</h3>
+  <ol>
+    <li>Burning Glass Institute e RAISE US, <a href="https://www.burningglassinstitute.org/research/fewer-rungs-new-bridges" target="_blank" rel="noopener"><em>Fewer Rungs, New Bridges</em></a>, novembro de 2026.</li>
+    <li>Brynjolfsson, Chandar e Chen, <a href="https://digitaleconomy.stanford.edu/publication/canaries-in-the-coal-mine-six-facts-about-the-recent-employment-effects-of-artificial-intelligence/" target="_blank" rel="noopener"><em>Canaries in the Coal Mine?</em></a>, Stanford Digital Economy Lab, revisão de 12 de agosto de 2026.</li>
+    <li>Orr, Tucker e Warren, <a href="https://www.census.gov/library/working-papers/2026/adrm/CES-WP-26-56.html" target="_blank" rel="noopener"><em>Graduating into Disruption</em></a>, US Census Bureau, CES-WP-26-56, setembro de 2026.</li>
+    <li>J. Scott Davis, <a href="https://www.dallasfed.org/research/economics/2026/0224" target="_blank" rel="noopener"><em>AI is simultaneously aiding and replacing workers, wage data suggest</em></a>, Federal Reserve Bank of Dallas, 24 de fevereiro de 2026.</li>
+    <li>Anthropic, <a href="https://www.anthropic.com/news/employment-at-anthropic" target="_blank" rel="noopener"><em>How employment is changing at Anthropic</em></a>, 16 de outubro de 2026; e <a href="https://www.anthropic.com/research/labor-market-impacts" target="_blank" rel="noopener"><em>Labor market impacts of AI</em></a>, 5 de março de 2026.</li>
+    <li>Kirill Skrygan, <a href="https://blog.jetbrains.com/blog/2026/12/01/jetbrains-at-26-our-priorities/" target="_blank" rel="noopener"><em>JetBrains at 26: Our Priorities</em></a>, The JetBrains Blog, 1 de dezembro de 2026; dimensão da empresa segundo a <a href="https://en.wikipedia.org/wiki/JetBrains" target="_blank" rel="noopener">Wikipedia</a> (2026); ausência de despedimentos forçados segundo <a href="https://book.st-hakky.com/en/news/jetbrains-ai-buyout-package" target="_blank" rel="noopener">Hakky</a>, 2 de dezembro de 2026.</li>
+    <li>Personalwirtschaft, <a href="https://www.personalwirtschaft.de/news/recruiting/einstiegsjobs-brechen-ein-und-ki-ist-nicht-die-hauptursache-209302/" target="_blank" rel="noopener">Einstiegsjobs brechen ein (análise Indeed Alemanha)</a>, setembro de 2026.</li>
+    <li>Allwork.Space, <a href="https://allwork.space/2026/11/germanys-graduate-unemployment-hits-record-high-as-ai-adds-pressure-on-entry-level-jobs/" target="_blank" rel="noopener">dados da Bundesagentur für Arbeit sobre desemprego de diplomados</a>, 11 de novembro de 2026.</li>
+    <li>Stepstone, <a href="https://www.stepstone.de/e-recruiting/hr-wissen/arbeitsmarkt/stepstone-arbeitsmarktbriefing-berufseinstiegsjobs-2026/" target="_blank" rel="noopener">Einstiegsjobs 2026</a>, 24 de julho de 2026.</li>
+    <li>PwC, <a href="https://www.pwc.com/gx/en/issues/artificial-intelligence/job-barometer/aijb-2026-germany.pdf" target="_blank" rel="noopener">2026 AI Jobs Barometer, Germany report</a>.</li>
+    <li>SWI swissinfo.ch, <a href="https://www.swissinfo.ch/ger/ki-ver%C3%A4ndert-schweizer-arbeitsmarkt-einsteigerjobs-unter-druck/91639007" target="_blank" rel="noopener">Jobs.ch KI Report 2026</a>, junho de 2026.</li>
+    <li>VnExpress International e Traders Union, <a href="https://e.vnexpress.net/news/news/education/uk-graduate-jobs-plunge-to-record-low-as-ai-reshapes-entry-level-employment-market-5127639.html" target="_blank" rel="noopener">dados Adzuna e Indeed sobre vagas para diplomados no Reino Unido</a>, agosto de 2026.</li>
+    <li>Chaloupka e Dias da Silva, <a href="https://www.ecb.europa.eu/press/economic-bulletin/focus/2026/html/ecb.ebbox202605_04~faa9ef5955.en.html" target="_blank" rel="noopener"><em>Youth employment amidst cooling labour demand</em></a>, BCE, Boletim Económico 5/2026.</li>
+    <li>Banco da Coreia, via <a href="https://www.koreajoongangdaily.com/business/94-of-job-losses-among-young-people-over-past-4-years-were-in-aiexposed-industries-bok-says/12830646" target="_blank" rel="noopener">Korea JoongAng Daily</a> (agosto de 2026) e <a href="https://biz.heraldcorp.com/article/10915189" target="_blank" rel="noopener">Korea Herald</a> (outubro de 2026).</li>
+    <li>OCDE, <a href="https://www.oecd.org/en/publications/oecd-employment-outlook-2026_7e710f54-en/full-report/from-resilience-to-risk-employment-and-wages-under-pressure_b599ad83.html" target="_blank" rel="noopener">Employment Outlook 2026</a>, julho de 2026.</li>
+    <li>Budget Lab at Yale e Brookings, <a href="https://www.brookings.edu/articles/new-data-show-no-ai-jobs-apocalypse-for-now/" target="_blank" rel="noopener"><em>New data show no AI jobs apocalypse, for now</em></a>.</li>
+    <li>Humlum e Vestergaard, <a href="https://www.nber.org/papers/w33777" target="_blank" rel="noopener"><em>Still Waters, Rapid Currents</em></a>, NBER Working Paper 33777.</li>
+    <li>METR, <a href="https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/" target="_blank" rel="noopener"><em>Measuring AI Ability to Complete Long Tasks</em></a>.</li>
+    <li>Indeed Hiring Lab, <a href="https://hiringlab.indeed.com/2026/08/05/q2-labor-market-outlook-survey/" target="_blank" rel="noopener">Q2 Labor Market Outlook Survey</a>, agosto de 2026.</li>
+    <li>Jornal de Negócios, <a href="https://www.jornaldenegocios.pt/economia/detalhe/ia-ja-esta-a-penalizar-o-emprego-nos-eua-recem-formados-portugueses-podem-ser-os-proximos" target="_blank" rel="noopener">entrevista a Marlon Francisco (Nova SBE)</a>, 19 de dezembro de 2025.</li>
+    <li>IT Insight, <a href="https://www.itinsight.pt/news/social-biz/ia-reduz-oportunidades-de-emprego-para-jovens" target="_blank" rel="noopener">ManpowerGroup Employment Outlook Survey, 4.º trimestre de 2026</a>, outubro de 2026.</li>
+    <li>HR Portugal, <a href="https://hrportugal.sapo.pt/world-economic-forum-alerta-que-quase-40-dos-jovens-trabalhadores-estao-em-funcoes-altamente-expostas-a-ia/" target="_blank" rel="noopener">WEF e PwC, <em>AI and the Future of Entry-Level Work</em></a>, julho de 2026.</li>
+  </ol>
+</section>
+
+</article>
+</div>
+
+<footer class="site-footer">
+  <img src="https://mbrasneves.github.io/assets/logo.png" alt="Marco Neves AI" class="footer-logo" onerror="this.style.display='none'">
+  <p class="footer-brand">Decifra a IA: Lidera o Amanhã</p>
+  <p class="footer-sub">Marco Neves AI · Consultoria e Formação em Inteligência Artificial · Leiria, Portugal</p>
+  <p class="footer-pub">Publicado em: 30 de novembro de 2026 · Área: Mercado de Trabalho</p>
+  <div class="footer-links">
+    <a href="https://www.linkedin.com/in/mbrasneves/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="mailto:mbrasneves@gmail.com">mbrasneves@gmail.com</a>
+    <a href="https://web.facebook.com/marco.bras.neves" target="_blank" rel="noopener">Facebook</a>
+    <a href="https://mbrasneves.github.io/AnalisesIA/">Todas as análises</a>
+    <a href="https://mbrasneves.github.io/Novidades-IA/">Newsletter</a>
+  </div>
+  <p class="footer-copy">© 2026 Marco Neves AI</p>
+</footer>
+
+<script>
+(function(){
+  // Scroll reveal
+  var els=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});
+    els.forEach(function(el){io.observe(el);});
+  } else { els.forEach(function(el){el.classList.add('in');}); }
+
+  // Índice ativo e tempo restante
+  var links=[].slice.call(document.querySelectorAll('.toc a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  var rem=document.getElementById('remaining');
+  var total=17; var toc=document.querySelector('.toc'); var hdr=document.querySelector('.article-header');
+  function onScroll(){
+    var y=window.scrollY+140, idx=0;
+    secs.forEach(function(s,i){if(s && s.offsetTop<=y) idx=i;});
+    links.forEach(function(a,i){a.classList.toggle('active',i===idx);});
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    var p=h>0?Math.min(1,window.scrollY/h):0;
+    var left=Math.max(0,Math.round(total*(1-p)));
+    rem.textContent=left>0?('~'+left+' min restantes'):'Leitura concluída';
+    toc.classList.toggle('show', window.scrollY > hdr.offsetTop+hdr.offsetHeight-80);
+  }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+})();
+
+// Fluxo animado
+function initFlow(svg, opts){
+  opts=opts||{};
+  var NS='http://www.w3.org/2000/svg';
+  var layer=svg.querySelector('.flow-layer');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var flows=[].slice.call(svg.querySelectorAll('[data-flow]')).map(function(path,i){
+    var len=path.getTotalLength();
+    var speed=+path.dataset.speed||opts.speed||90;
+    var n=+path.dataset.dots||Math.max(1,Math.round(len/(opts.spacing||140)));
+    var offset=path.dataset.delay?+path.dataset.delay:(i*0.37)%1;
+    var dots=Array.from({length:n},function(){
+      var c=document.createElementNS(NS,'circle');
+      c.setAttribute('r',path.dataset.r||opts.r||5);
+      c.setAttribute('class','flow-dot');
+      layer.appendChild(c);return c;
+    });
+    return {path:path,len:len,speed:speed,dots:dots,offset:offset};
+  });
+  function draw(t){
+    flows.forEach(function(f){
+      var period=f.len/f.speed;
+      f.dots.forEach(function(c,k){
+        var u=(t/period+f.offset+k/f.dots.length)%1;
+        var p=f.path.getPointAtLength(u*f.len);
+        c.setAttribute('cx',p.x.toFixed(1));c.setAttribute('cy',p.y.toFixed(1));
+        c.style.opacity=Math.min(1,Math.min(u,1-u)*f.len/14);
+      });
+    });
+  }
+  var t=0,last=null,raf=null,userPaused=false;
+  function loop(ts){ if(last!==null) t+=Math.min(0.05,(ts-last)/1000); last=ts; draw(t); raf=requestAnimationFrame(loop); }
+  function play(){ if(raf||reduce||userPaused) return; last=null; raf=requestAnimationFrame(loop); }
+  function pause(){ cancelAnimationFrame(raf); raf=null; }
+  function toggle(){ userPaused=!userPaused; userPaused?pause():play(); return userPaused; }
+  draw(0.8);
+  new IntersectionObserver(function(es){ es[0].isIntersecting?play():pause(); }).observe(svg);
+  return {play:play,pause:pause,toggle:toggle};
+}
+(function(){
+  var svg=document.getElementById('ladder'); if(!svg) return;
+  var ctl=initFlow(svg,{r:5});
+  var btn=document.getElementById('flowToggle');
+  function tog(){ var p=ctl.toggle(); btn.textContent=p?'Retomar fluxo':'Pausar fluxo'; btn.setAttribute('aria-pressed',p); }
+  btn.addEventListener('click',tog);
+  document.addEventListener('keydown',function(e){ if((e.key==='p'||e.key==='P') && !e.target.closest('input,textarea')) tog(); });
+})();
+</script>
+
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b67b3b38d6b9496eb59321e13fb79e31"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
